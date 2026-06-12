@@ -3,4 +3,6 @@ xcuserdata/
 DerivedData/
 *.xcuserstate
 build/
+.build/
+.swiftpm/
 .env
