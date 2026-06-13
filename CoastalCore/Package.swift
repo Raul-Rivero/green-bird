@@ -19,6 +19,10 @@ let package = Package(
         .executableTarget(
             name: "CoastalCoreSpecs",
             dependencies: ["CoastalCore"]
+        ),
+        .testTarget(
+            name: "CoastalCoreTests",
+            dependencies: ["CoastalCore"]
         )
     ]
 )
