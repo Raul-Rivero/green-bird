@@ -20,6 +20,11 @@ final class StubProviderTests: XCTestCase {
         XCTAssertEqual(profile, SampleData.profile)
     }
 
+    func testStubProfileIgnoresUserID() async throws {
+        let profile = try await StubProfileProvider().profile(for: UUID())
+        XCTAssertEqual(profile.id, SampleData.userID)
+    }
+
     func testStubProfileReturnsAssignedTasks() async throws {
         let provider = StubProfileProvider()
         let tasks = try await provider.assignedTasks(for: SampleData.userID)

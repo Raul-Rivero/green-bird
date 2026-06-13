@@ -2,8 +2,10 @@ import XCTest
 @testable import CoastalCore
 
 final class EnumsTests: XCTestCase {
-    func testVolunteerRoleRawValue() {
-        XCTAssertEqual(VolunteerRole.volunteer.rawValue, "volunteer")
+    func testVolunteerRoleRoundTrips() throws {
+        let data = try JSONEncoder().encode(VolunteerRole.volunteer)
+        let decoded = try JSONDecoder().decode(VolunteerRole.self, from: data)
+        XCTAssertEqual(decoded, .volunteer)
     }
 
     func testTaskKindCases() {

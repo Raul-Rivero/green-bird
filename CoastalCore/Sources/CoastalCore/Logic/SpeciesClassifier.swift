@@ -1,7 +1,7 @@
 import Foundation
 
 /// A ranked identification guess from the (future) Core ML model.
-public struct SpeciesCandidate: Equatable, Sendable {
+public struct SpeciesCandidate: Codable, Equatable, Sendable {
     /// Matches `Species.id`.
     public let speciesID: String
     /// 0...1 model confidence.

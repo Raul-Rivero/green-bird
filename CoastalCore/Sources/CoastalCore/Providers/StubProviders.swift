@@ -19,6 +19,7 @@ public struct StubAuthProvider: AuthProvider {
 public struct StubProfileProvider: ProfileProvider {
     public init() {}
 
+    /// Always returns the sample profile, regardless of `userID`.
     public func profile(for userID: UUID) async throws -> UserProfile {
         SampleData.profile
     }

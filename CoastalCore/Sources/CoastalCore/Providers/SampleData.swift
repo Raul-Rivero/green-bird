@@ -32,7 +32,7 @@ public enum SampleData {
             id: UUID(uuidString: "33333333-3333-3333-3333-333333333333")!,
             title: "Weekly reef-health photo log",
             detail: "Photograph the marked reef transect.",
-            dueDate: Date(timeIntervalSince1970: 1_781_337_600),
+            dueDate: Date(timeIntervalSince1970: 1_783_929_600),
             locationName: "Biscayne National Park",
             kind: .photoLog,
             status: .pending,

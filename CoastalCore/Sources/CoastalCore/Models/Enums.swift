@@ -28,7 +28,7 @@ public enum SyncStatus: String, Codable, Sendable {
 }
 
 /// The volunteer's role. Single role this iteration; reserved for future expansion.
-public enum VolunteerRole: String, Codable, Sendable {
+public enum VolunteerRole: String, Codable, CaseIterable, Sendable {
     case volunteer
 }
 
