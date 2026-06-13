@@ -32,4 +32,16 @@ final class PersistenceMappingTests: XCTestCase {
         XCTAssertEqual(fetched.first?.toValue().speciesID, "manatee")
         XCTAssertEqual(fetched.first?.toValue().condition, .injured)
     }
+
+    func testVolunteerTaskRoundTrip() {
+        let original = SampleData.tasks[0]
+        let restored = VolunteerTaskRecord(from: original).toValue()
+        XCTAssertEqual(restored, original)
+    }
+
+    func testUserProfileRoundTrip() {
+        let original = SampleData.profile
+        let restored = UserProfileRecord(from: original).toValue()
+        XCTAssertEqual(restored, original)
+    }
 }
