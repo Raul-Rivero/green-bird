@@ -1,0 +1,42 @@
+[
+  {
+    "id": "loggerhead-sea-turtle",
+    "commonName": "Loggerhead Sea Turtle",
+    "scientificName": "Caretta caretta",
+    "category": "turtle",
+    "protectedStatus": "protected",
+    "traits": ["large blocky head", "reddish-brown shell", "two claws per flipper"],
+    "referencePhotoNames": ["loggerhead-1"],
+    "protocolIDs": ["loggerhead-injured", "loggerhead-nesting", "loggerhead-unknown"]
+  },
+  {
+    "id": "west-indian-manatee",
+    "commonName": "West Indian Manatee",
+    "scientificName": "Trichechus manatus",
+    "category": "manatee",
+    "protectedStatus": "endangered",
+    "traits": ["large grey body", "paddle-shaped tail", "wrinkled snout"],
+    "referencePhotoNames": ["manatee-1"],
+    "protocolIDs": ["manatee-injured", "manatee-unknown"]
+  },
+  {
+    "id": "staghorn-coral",
+    "commonName": "Staghorn Coral",
+    "scientificName": "Acropora cervicornis",
+    "category": "coral",
+    "protectedStatus": "endangered",
+    "traits": ["antler-like branches", "amber to brown color"],
+    "referencePhotoNames": ["staghorn-1"],
+    "protocolIDs": ["staghorn-bleached", "staghorn-unknown"]
+  },
+  {
+    "id": "red-lionfish",
+    "commonName": "Red Lionfish",
+    "scientificName": "Pterois volitans",
+    "category": "invasive",
+    "protectedStatus": "invasive",
+    "traits": ["red-white stripes", "fan-like venomous spines"],
+    "referencePhotoNames": ["lionfish-1"],
+    "protocolIDs": ["lionfish-unknown"]
+  }
+]

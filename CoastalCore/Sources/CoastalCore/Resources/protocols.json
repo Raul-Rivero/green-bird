@@ -1,0 +1,82 @@
+[
+  {
+    "id": "loggerhead-injured",
+    "speciesID": "loggerhead-sea-turtle",
+    "condition": "injured",
+    "urgency": "urgent",
+    "dos": ["Keep a safe distance", "Note exact location and time", "Stay until help arrives if safe"],
+    "donts": ["Do not touch or move the turtle", "Do not push it back into the water", "Do not pour water on it"],
+    "contactName": "FWC Wildlife Alert",
+    "contactPhone": "888-404-3922"
+  },
+  {
+    "id": "loggerhead-nesting",
+    "speciesID": "loggerhead-sea-turtle",
+    "condition": "nesting",
+    "urgency": "caution",
+    "dos": ["Stay well back and quiet", "Turn off white lights and flash"],
+    "donts": ["Do not disturb the nest", "Do not shine lights at the turtle"],
+    "contactName": "FWC Wildlife Alert",
+    "contactPhone": "888-404-3922"
+  },
+  {
+    "id": "loggerhead-unknown",
+    "speciesID": "loggerhead-sea-turtle",
+    "condition": "unknown",
+    "urgency": "caution",
+    "dos": ["Observe from a distance", "Log the sighting"],
+    "donts": ["Do not approach or touch"],
+    "contactName": "FWC Wildlife Alert",
+    "contactPhone": "888-404-3922"
+  },
+  {
+    "id": "manatee-injured",
+    "speciesID": "west-indian-manatee",
+    "condition": "injured",
+    "urgency": "urgent",
+    "dos": ["Note the location", "Watch for boat traffic in the area"],
+    "donts": ["Do not give it food or water", "Do not touch or chase it"],
+    "contactName": "FWC Wildlife Alert",
+    "contactPhone": "888-404-3922"
+  },
+  {
+    "id": "manatee-unknown",
+    "speciesID": "west-indian-manatee",
+    "condition": "unknown",
+    "urgency": "caution",
+    "dos": ["Observe from a distance", "Log the sighting"],
+    "donts": ["Do not feed", "Do not give water"],
+    "contactName": "FWC Wildlife Alert",
+    "contactPhone": "888-404-3922"
+  },
+  {
+    "id": "staghorn-bleached",
+    "speciesID": "staghorn-coral",
+    "condition": "bleached",
+    "urgency": "info",
+    "dos": ["Photograph the affected area", "Record depth and location if known"],
+    "donts": ["Do not touch or stand on the coral"],
+    "contactName": "FWC Wildlife Alert",
+    "contactPhone": "888-404-3922"
+  },
+  {
+    "id": "staghorn-unknown",
+    "speciesID": "staghorn-coral",
+    "condition": "unknown",
+    "urgency": "info",
+    "dos": ["Photograph the colony", "Log the sighting"],
+    "donts": ["Do not touch or collect the coral"],
+    "contactName": "FWC Wildlife Alert",
+    "contactPhone": "888-404-3922"
+  },
+  {
+    "id": "lionfish-unknown",
+    "speciesID": "red-lionfish",
+    "condition": "unknown",
+    "urgency": "info",
+    "dos": ["Log the sighting with location", "Report to support removal efforts"],
+    "donts": ["Do not handle with bare hands (venomous spines)"],
+    "contactName": "FWC Wildlife Alert",
+    "contactPhone": "888-404-3922"
+  }
+]

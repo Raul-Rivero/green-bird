@@ -3,4 +3,11 @@ xcuserdata/
 DerivedData/
 *.xcuserstate
 build/
+.build/
+.swiftpm/
+# Stray swiftc build artifacts (from out-of-tree compiles)
+*.d
+*.o
+*.swiftdeps
 .env
+.superpowers/
