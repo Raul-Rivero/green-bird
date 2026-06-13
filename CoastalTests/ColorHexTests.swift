@@ -24,4 +24,18 @@ final class ColorHexTests: XCTestCase {
         XCTAssertEqual(c.green, 1.0, accuracy: 0.0001)
         XCTAssertEqual(c.blue, 1.0, accuracy: 0.0001)
     }
+
+    func testInvalidInputYieldsBlack() {
+        for bad in ["ZZZZZZ", "1b7a8", ""] {
+            let c = Color.rgbComponents(hex: bad)
+            XCTAssertEqual(c.red, 0, accuracy: 0.0001, "bad input \(bad)")
+            XCTAssertEqual(c.green, 0, accuracy: 0.0001, "bad input \(bad)")
+            XCTAssertEqual(c.blue, 0, accuracy: 0.0001, "bad input \(bad)")
+        }
+    }
+
+    func testColorInitFromHexSmoke() {
+        // The public init path resolves without crashing.
+        _ = Color(hex: "#1b7a8c")
+    }
 }

@@ -6,6 +6,7 @@ extension Color {
     static func rgbComponents(hex: String) -> (red: Double, green: Double, blue: Double) {
         var string = hex.trimmingCharacters(in: .whitespacesAndNewlines)
         if string.hasPrefix("#") { string.removeFirst() }
+        guard string.count == 6 else { return (0, 0, 0) }
         var value: UInt64 = 0
         Scanner(string: string).scanHexInt64(&value)
         let red = Double((value & 0xFF0000) >> 16) / 255
