@@ -11,3 +11,9 @@ build/
 *.swiftdeps
 .env
 .superpowers/
+
+# XcodeGen output (project.yml is the source of truth)
+Coastal.xcodeproj/
+
+# XcodeGen-generated app Info.plist (regenerated from project.yml)
+Coastal/Info.plist
