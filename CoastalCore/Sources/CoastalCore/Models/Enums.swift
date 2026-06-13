@@ -26,3 +26,18 @@ public enum UrgencyLevel: String, Codable, Sendable {
 public enum SyncStatus: String, Codable, Sendable {
     case pending, syncing, synced, failed
 }
+
+/// The volunteer's role. Single role this iteration; reserved for future expansion.
+public enum VolunteerRole: String, Codable, Sendable {
+    case volunteer
+}
+
+/// The kind of task a volunteer is assigned.
+public enum TaskKind: String, Codable, CaseIterable, Sendable {
+    case nestSurvey, photoLog, general
+}
+
+/// Whether an assigned task is still outstanding.
+public enum TaskStatus: String, Codable, CaseIterable, Sendable {
+    case pending, done
+}
