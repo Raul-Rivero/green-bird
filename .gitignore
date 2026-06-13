@@ -11,3 +11,6 @@ build/
 *.swiftdeps
 .env
 .superpowers/
+
+# XcodeGen output (project.yml is the source of truth)
+Coastal.xcodeproj/

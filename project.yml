@@ -1,0 +1,59 @@
+name: Coastal
+options:
+  bundleIdPrefix: com.greenbird
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+packages:
+  CoastalCore:
+    path: CoastalCore
+targets:
+  Coastal:
+    type: application
+    platform: iOS
+    sources:
+      - path: Coastal
+    dependencies:
+      - package: CoastalCore
+        product: CoastalCore
+    info:
+      path: Coastal/Info.plist
+      properties:
+        CFBundleDisplayName: Coastal
+        UILaunchScreen: {}
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        NSCameraUsageDescription: Coastal uses the camera to photograph marine life you report.
+        NSPhotoLibraryUsageDescription: Coastal attaches photos from your library to sighting reports.
+        NSLocationWhenInUseUsageDescription: Coastal records where a sighting was observed.
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.greenbird.Coastal
+        MARKETING_VERSION: "0.1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        GENERATE_INFOPLIST_FILE: NO
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1"
+  CoastalTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: CoastalTests
+    dependencies:
+      - target: Coastal
+      - package: CoastalCore
+        product: CoastalCore
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.greenbird.CoastalTests
+        SWIFT_VERSION: "5.0"
+schemes:
+  Coastal:
+    build:
+      targets:
+        Coastal: all
+        CoastalTests: [test]
+    test:
+      targets:
+        - CoastalTests
