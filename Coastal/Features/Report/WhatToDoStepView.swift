@@ -18,9 +18,11 @@ struct WhatToDoStepView: View {
                     } else {
                         Card {
                             VStack(alignment: .leading, spacing: 8) {
-                                Label("No specific protocol found", systemImage: "info.circle.fill")
+                                Label("No specific protocol available", systemImage: "info.circle.fill")
                                     .font(AppFont.body.weight(.semibold))
-                                Text("Log the sighting and keep a safe distance. Contact FWC Wildlife Alert at 888-404-3922 if the animal appears in distress.")
+                                Text("No response protocol is on file for this selection. Your report will be saved and reviewed by a coordinator.")
+                                    .font(AppFont.body).foregroundStyle(.secondary)
+                                Text("Report concerns to FWC Wildlife Alert: 888-404-3922")
                                     .font(AppFont.body).foregroundStyle(.secondary)
                             }
                         }
