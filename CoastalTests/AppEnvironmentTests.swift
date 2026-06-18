@@ -18,4 +18,14 @@ final class AppEnvironmentTests: XCTestCase {
         let values = EnvironmentValues()
         XCTAssertFalse(values.contentBundle.species.isEmpty)
     }
+
+    func testDefaultSightingUploaderIsLocal() {
+        let values = EnvironmentValues()
+        XCTAssertTrue(values.sightingUploader is LocalSightingUploader)
+    }
+
+    func testDefaultSpeciesClassifierIsNoop() {
+        let values = EnvironmentValues()
+        XCTAssertTrue(values.speciesClassifier is NoopSpeciesClassifier)
+    }
 }

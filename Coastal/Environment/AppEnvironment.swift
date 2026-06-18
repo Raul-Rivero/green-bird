@@ -14,6 +14,14 @@ private struct ContentBundleKey: EnvironmentKey {
         (try? ContentBundle.loadBundled()) ?? ContentBundle(species: [], protocols: [])
 }
 
+private struct SightingUploaderKey: EnvironmentKey {
+    static let defaultValue: any SightingUploader = LocalSightingUploader()
+}
+
+private struct SpeciesClassifierKey: EnvironmentKey {
+    static let defaultValue: any SpeciesClassifier = NoopSpeciesClassifier()
+}
+
 extension EnvironmentValues {
     /// Sign-in / session seam. Stub now, Supabase in Plan 3.
     var authProvider: any AuthProvider {
@@ -31,5 +39,17 @@ extension EnvironmentValues {
     var contentBundle: ContentBundle {
         get { self[ContentBundleKey.self] }
         set { self[ContentBundleKey.self] = newValue }
+    }
+
+    /// Sighting upload seam. Local no-op now, Supabase in Plan 4.
+    var sightingUploader: any SightingUploader {
+        get { self[SightingUploaderKey.self] }
+        set { self[SightingUploaderKey.self] = newValue }
+    }
+
+    /// Photo → species candidates seam. No-op now, Core ML in Phase 2.
+    var speciesClassifier: any SpeciesClassifier {
+        get { self[SpeciesClassifierKey.self] }
+        set { self[SpeciesClassifierKey.self] = newValue }
     }
 }
