@@ -75,6 +75,7 @@ final class ReportFlowViewModel {
 
     /// Persists photos + the sighting to SwiftData and enqueues for sync.
     func save(context: ModelContext, photoStore: PhotoStore, syncQueue: SyncQueue) async {
+        guard selectedSpeciesID != nil else { return }
         var filenames: [String] = []
         for data in capturedPhotos {
             if let name = try? photoStore.save(data) { filenames.append(name) }

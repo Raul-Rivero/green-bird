@@ -67,6 +67,30 @@ final class ReportFlowViewModelTests: XCTestCase {
         let pending = await queue.pendingCount()
         XCTAssertEqual(pending, 1)
         XCTAssertTrue(model.didSave)
+        XCTAssertTrue(uploader.uploaded.isEmpty)
+    }
+
+    @MainActor
+    func testSaveIsNoOpWhenSpeciesNotSelected() async throws {
+        let context = try inMemoryContext()
+        let uploader = SpyUploader()
+        let store = PhotoStore(directory: FileManager.default.temporaryDirectory
+            .appendingPathComponent(UUID().uuidString, isDirectory: true))
+
+        let model = ReportFlowViewModel()
+        model.configure(bundle: bundle)
+        // Intentionally leave selectedSpeciesID nil
+        model.condition = .injured
+        model.notes = "No species set"
+
+        let queue = SyncQueue(uploader: uploader)
+        await model.save(context: context, photoStore: store, syncQueue: queue)
+
+        let records = try context.fetch(FetchDescriptor<SightingRecord>())
+        XCTAssertEqual(records.count, 0)
+        let pending = await queue.pendingCount()
+        XCTAssertEqual(pending, 0)
+        XCTAssertFalse(model.didSave)
     }
 
     @MainActor
