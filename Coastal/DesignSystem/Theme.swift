@@ -21,6 +21,34 @@ enum Theme {
         case .info: return info
         }
     }
+
+    /// Human-readable label for an urgency level.
+    static func label(for urgency: UrgencyLevel) -> String {
+        switch urgency {
+        case .urgent: return "Urgent"
+        case .caution: return "Caution"
+        case .info: return "Info"
+        }
+    }
+
+    /// SF Symbol matching an urgency level.
+    static func symbol(for urgency: UrgencyLevel) -> String {
+        switch urgency {
+        case .urgent: return "exclamationmark.octagon.fill"
+        case .caution: return "exclamationmark.triangle.fill"
+        case .info: return "info.circle.fill"
+        }
+    }
+
+    /// Title-cased display name for a species category.
+    static func displayName(for category: SpeciesCategory) -> String {
+        category.rawValue.prefix(1).uppercased() + category.rawValue.dropFirst()
+    }
+
+    /// Title-cased display name for a condition.
+    static func displayName(for condition: Condition) -> String {
+        condition.rawValue.prefix(1).uppercased() + condition.rawValue.dropFirst()
+    }
 }
 
 /// Shared rounded typography scale.
