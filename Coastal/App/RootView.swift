@@ -9,7 +9,7 @@ struct RootView: View {
 
     var body: some View {
         TabView(selection: $selection) {
-            NavigationStack { DashboardView() }
+            NavigationStack { DashboardView(selection: $selection) }
                 .tabItem { Label("Home", systemImage: "house.fill") }
                 .tag(Tab.home)
 
