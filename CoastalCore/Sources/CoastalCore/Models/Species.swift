@@ -2,7 +2,7 @@ import Foundation
 
 /// A South Florida coastal species the app can recognize and advise on.
 /// Bundled, read-only reference data.
-public struct Species: Codable, Identifiable, Equatable, Sendable {
+public struct Species: Codable, Identifiable, Equatable, Hashable, Sendable {
     public let id: String
     public let commonName: String
     public let scientificName: String

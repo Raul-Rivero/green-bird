@@ -13,6 +13,7 @@ struct PlaceholderScreen: View {
                 Image(systemName: systemImage)
                     .font(.system(size: 52))
                     .foregroundStyle(Theme.oceanTeal)
+                    .accessibilityHidden(true)
                 Text(title)
                     .font(AppFont.title)
                     .foregroundStyle(.primary)
