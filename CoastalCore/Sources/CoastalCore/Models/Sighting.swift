@@ -1,7 +1,7 @@
 import Foundation
 
 /// A volunteer's field report. Created offline; synced when online.
-public struct Sighting: Codable, Identifiable, Equatable, Sendable {
+public struct Sighting: Codable, Identifiable, Equatable, Hashable, Sendable {
     public let id: UUID
     public var speciesID: String?
     public var condition: Condition
