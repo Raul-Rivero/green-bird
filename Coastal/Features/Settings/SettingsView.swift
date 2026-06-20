@@ -7,6 +7,8 @@ struct SettingsView: View {
     @Environment(\.contentBundle) private var contentBundle
     @Environment(\.sightingUploader) private var sightingUploader
     @Environment(\.modelContext) private var context
+    @Environment(\.authProvider) private var auth
+    @Environment(\.onSignOut) private var onSignOut
 
     @State private var model = SettingsViewModel()
 
@@ -45,6 +47,12 @@ struct SettingsView: View {
                 Section("About") {
                     LabeledContent("App", value: "Coastal 0.1.0")
                     LabeledContent("Content version", value: "bundled")
+                }
+
+                Section {
+                    Button(role: .destructive) {
+                        Task { await model.signOut(using: auth, onSignOut: onSignOut) }
+                    } label: { Text("Sign out") }
                 }
             }
             .navigationTitle("Settings")

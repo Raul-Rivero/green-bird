@@ -26,6 +26,10 @@ private struct ContentProviderKey: EnvironmentKey {
     static let defaultValue: any ContentProvider = BundledContentProvider()
 }
 
+private struct OnSignOutKey: EnvironmentKey {
+    static let defaultValue: @MainActor () -> Void = {}
+}
+
 extension EnvironmentValues {
     /// Sign-in / session seam. Stub now, Supabase in Plan 3.
     var authProvider: any AuthProvider {
@@ -61,5 +65,11 @@ extension EnvironmentValues {
     var contentProvider: any ContentProvider {
         get { self[ContentProviderKey.self] }
         set { self[ContentProviderKey.self] = newValue }
+    }
+
+    /// Callback invoked when the user signs out; clears the active session in AppRootView.
+    var onSignOut: @MainActor () -> Void {
+        get { self[OnSignOutKey.self] }
+        set { self[OnSignOutKey.self] = newValue }
     }
 }

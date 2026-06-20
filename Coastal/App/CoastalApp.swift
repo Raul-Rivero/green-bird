@@ -44,7 +44,7 @@ struct CoastalApp: App {
 
     var body: some Scene {
         WindowGroup {
-            RootView()
+            AppRootView()
                 .environment(\.authProvider, auth)
                 .environment(\.profileProvider, profiles)
                 .environment(\.sightingUploader, uploader)

@@ -21,6 +21,11 @@ final class SettingsViewModel {
         refreshPendingCount(context: context)
     }
 
+    func signOut(using auth: AuthProvider, onSignOut: @MainActor () -> Void) async {
+        await auth.signOut()
+        onSignOut()
+    }
+
     private func refreshPendingCount(context: ModelContext) {
         let pending = SyncStatus.pending.rawValue
         let failed = SyncStatus.failed.rawValue
