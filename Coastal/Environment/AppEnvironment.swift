@@ -22,6 +22,10 @@ private struct SpeciesClassifierKey: EnvironmentKey {
     static let defaultValue: any SpeciesClassifier = NoopSpeciesClassifier()
 }
 
+private struct ContentProviderKey: EnvironmentKey {
+    static let defaultValue: any ContentProvider = BundledContentProvider()
+}
+
 extension EnvironmentValues {
     /// Sign-in / session seam. Stub now, Supabase in Plan 3.
     var authProvider: any AuthProvider {
@@ -51,5 +55,11 @@ extension EnvironmentValues {
     var speciesClassifier: any SpeciesClassifier {
         get { self[SpeciesClassifierKey.self] }
         set { self[SpeciesClassifierKey.self] = newValue }
+    }
+
+    /// Encyclopedia content provider. Bundled default; swap for Supabase in Task 12/13.
+    var contentProvider: any ContentProvider {
+        get { self[ContentProviderKey.self] }
+        set { self[ContentProviderKey.self] = newValue }
     }
 }
