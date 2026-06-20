@@ -17,3 +17,6 @@ Coastal.xcodeproj/
 
 # XcodeGen-generated app Info.plist (regenerated from project.yml)
 Coastal/Info.plist
+
+# Local secrets (copy Secrets.example.xcconfig and fill in)
+Coastal/Config/Secrets.xcconfig

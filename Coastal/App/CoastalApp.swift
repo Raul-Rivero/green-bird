@@ -1,10 +1,17 @@
 import SwiftUI
 import SwiftData
 import CoastalCore
+import CoastalSupabase
 
 @main
 struct CoastalApp: App {
     let modelContainer: ModelContainer
+
+    private let auth: any AuthProvider
+    private let profiles: any ProfileProvider
+    private let uploader: any SightingUploader
+    private let content: any ContentProvider
+    private let photoStore = PhotoStore()
 
     init() {
         do {
@@ -16,22 +23,34 @@ struct CoastalApp: App {
         } catch {
             fatalError("Failed to create the SwiftData ModelContainer: \(error)")
         }
+
+        if let cfg = SupabaseConfig.load() {
+            let client = SupabaseClientFactory.make(url: cfg.url, anonKey: cfg.anonKey)
+            let authProvider = SupabaseAuthProvider(client: client)
+            auth = authProvider
+            profiles = SupabaseProfileProvider(client: client)
+            uploader = SupabaseSightingUploader(
+                client: client,
+                reporterUserID: { await authProvider.currentSession()?.userID },
+                photos: photoStore)
+            content = SupabaseContentProvider(client: client)
+        } else {
+            auth = StubAuthProvider()
+            profiles = StubProfileProvider()
+            uploader = LocalSightingUploader()
+            content = BundledContentProvider()
+        }
     }
 
     var body: some Scene {
         WindowGroup {
             RootView()
-                .environment(\.authProvider, StubAuthProvider())
-                .environment(\.profileProvider, StubProfileProvider())
-                .environment(\.sightingUploader, LocalSightingUploader())
+                .environment(\.authProvider, auth)
+                .environment(\.profileProvider, profiles)
+                .environment(\.sightingUploader, uploader)
                 .environment(\.speciesClassifier, NoopSpeciesClassifier())
-                .environment(\.contentBundle, Self.loadedContentBundle())
+                .environment(\.contentProvider, content)
         }
         .modelContainer(modelContainer)
-    }
-
-    /// Loads bundled content once; falls back to empty so the app still launches.
-    private static func loadedContentBundle() -> ContentBundle {
-        (try? ContentBundle.loadBundled()) ?? ContentBundle(species: [], protocols: [])
     }
 }

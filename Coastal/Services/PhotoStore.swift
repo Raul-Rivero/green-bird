@@ -1,5 +1,6 @@
 import Foundation
 import UIKit
+import CoastalSupabase
 
 /// Stores sighting photos in the app container and loads them back by filename.
 /// Filenames are what gets persisted on `Sighting.photoFilenames`.
@@ -50,3 +51,5 @@ struct PhotoStore {
         try? FileManager.default.removeItem(at: url(named: filename))
     }
 }
+
+extension PhotoStore: PhotoBytesSource {}

@@ -7,15 +7,21 @@ options:
 packages:
   CoastalCore:
     path: CoastalCore
+  CoastalSupabase:
+    path: CoastalSupabase
 targets:
   Coastal:
     type: application
     platform: iOS
     sources:
       - path: Coastal
+    configFiles:
+      Debug: Coastal/Config/Secrets.xcconfig
+      Release: Coastal/Config/Secrets.xcconfig
     dependencies:
       - package: CoastalCore
         product: CoastalCore
+      - package: CoastalSupabase
     info:
       path: Coastal/Info.plist
       properties:
@@ -26,6 +32,8 @@ targets:
         NSCameraUsageDescription: Coastal uses the camera to photograph marine life you report.
         NSPhotoLibraryUsageDescription: Coastal attaches photos from your library to sighting reports.
         NSLocationWhenInUseUsageDescription: Coastal records where a sighting was observed.
+        SUPABASE_URL: $(SUPABASE_URL)
+        SUPABASE_ANON_KEY: $(SUPABASE_ANON_KEY)
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.greenbird.Coastal
