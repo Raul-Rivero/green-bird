@@ -11,15 +11,17 @@ struct IdentifyStepView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 8) {
-                    chip(title: "All", isSelected: category == nil) { category = nil }
-                    ForEach(presentCategories, id: \.self) { cat in
-                        chip(title: Theme.displayName(for: cat), isSelected: category == cat) {
-                            category = cat
+                GlassEffectContainer(spacing: 8) {
+                    HStack(spacing: 8) {
+                        GlassChip(title: "All", isSelected: category == nil) { category = nil }
+                        ForEach(presentCategories, id: \.self) { cat in
+                            GlassChip(title: Theme.displayName(for: cat), isSelected: category == cat) {
+                                category = cat
+                            }
                         }
                     }
+                    .padding(.horizontal)
                 }
-                .padding(.horizontal)
             }
             .padding(.vertical, 8)
 
@@ -55,14 +57,5 @@ struct IdentifyStepView: View {
     private var presentCategories: [SpeciesCategory] {
         let present = Set(model.species.map(\.category))
         return SpeciesCategory.allCases.filter { present.contains($0) }
-    }
-
-    private func chip(title: String, isSelected: Bool, action: @escaping () -> Void) -> some View {
-        Button(action: action) {
-            Text(title).font(AppFont.caption.weight(.semibold))
-                .padding(.horizontal, 14).padding(.vertical, 8)
-                .background(isSelected ? Theme.oceanTeal : Color(.systemBackground), in: Capsule())
-                .foregroundStyle(isSelected ? .white : Color.primary)
-        }
     }
 }

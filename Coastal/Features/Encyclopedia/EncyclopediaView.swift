@@ -29,27 +29,19 @@ struct EncyclopediaView: View {
 
     private var categoryChips: some View {
         ScrollView(.horizontal, showsIndicators: false) {
-            HStack(spacing: 8) {
-                chip(title: "All", isSelected: model.selectedCategory == nil) {
-                    model.selectedCategory = nil
-                }
-                ForEach(model.availableCategories, id: \.self) { cat in
-                    chip(title: Theme.displayName(for: cat),
-                         isSelected: model.selectedCategory == cat) {
-                        model.selectedCategory = cat
+            GlassEffectContainer(spacing: 8) {
+                HStack(spacing: 8) {
+                    GlassChip(title: "All", isSelected: model.selectedCategory == nil) {
+                        model.selectedCategory = nil
+                    }
+                    ForEach(model.availableCategories, id: \.self) { cat in
+                        GlassChip(title: Theme.displayName(for: cat),
+                                  isSelected: model.selectedCategory == cat) {
+                            model.selectedCategory = cat
+                        }
                     }
                 }
             }
-        }
-    }
-
-    private func chip(title: String, isSelected: Bool, action: @escaping () -> Void) -> some View {
-        Button(action: action) {
-            Text(title)
-                .font(AppFont.caption.weight(.semibold))
-                .padding(.horizontal, 14).padding(.vertical, 8)
-                .background(isSelected ? Theme.oceanTeal : Color(.systemBackground), in: Capsule())
-                .foregroundStyle(isSelected ? .white : Color.primary)
         }
     }
 
