@@ -27,7 +27,7 @@ struct SignInView: View {
                     if model.isSubmitting { ProgressView() }
                     else { Text("Sign in").frame(maxWidth: .infinity) }
                 }
-                .buttonStyle(.borderedProminent).tint(Theme.oceanTeal)
+                .buttonStyle(.glassProminent).tint(Theme.oceanTeal)
                 .disabled(model.isSubmitting || model.email.isEmpty || model.password.isEmpty)
             }
             .padding(24)

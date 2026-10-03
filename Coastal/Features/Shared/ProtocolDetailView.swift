@@ -58,7 +58,7 @@ struct ProtocolDetailView: View {
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 12)
             }
-            .buttonStyle(.borderedProminent)
+            .buttonStyle(.glassProminent)
             .tint(Theme.color(for: responseProtocol.urgency))
         }
     }

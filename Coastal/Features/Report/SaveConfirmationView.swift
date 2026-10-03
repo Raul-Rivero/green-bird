@@ -16,7 +16,7 @@ struct SaveConfirmationView: View {
                     .font(AppFont.body).foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
                 Button("Done", action: onDone)
-                    .buttonStyle(.borderedProminent)
+                    .buttonStyle(.glassProminent)
                     .tint(Theme.conservationGreen)
             }
             .padding(32)

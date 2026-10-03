@@ -30,5 +30,6 @@ struct RootView: View {
                 .tag(Tab.log)
         }
         .tint(Theme.oceanTeal)
+        .tabBarMinimizeBehavior(.onScrollDown)
     }
 }
