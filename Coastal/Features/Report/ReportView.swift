@@ -1,4 +1,5 @@
 import SwiftUI
+import SwiftData
 import CoastalCore
 
 struct ReportView: View {
@@ -48,20 +49,25 @@ struct ReportView: View {
     }
 
     private var navBar: some View {
-        HStack {
-            if model.step != .capture {
-                Button("Back") { back() }
+        GlassEffectContainer(spacing: 12) {
+            HStack {
+                if model.step != .capture {
+                    Button("Back") { back() }
+                        .buttonStyle(.glass)
+                        .controlSize(.large)
+                }
+                Spacer()
+                Button(model.step == .whatToDo ? "Save report" : "Next") {
+                    next()
+                }
+                .buttonStyle(.glassProminent)
+                .tint(Theme.conservationGreen)
+                .controlSize(.large)
+                .disabled(!canAdvance)
             }
-            Spacer()
-            Button(model.step == .whatToDo ? "Save report" : "Next") {
-                next()
-            }
-            .buttonStyle(.borderedProminent)
-            .tint(Theme.conservationGreen)
-            .disabled(!canAdvance)
         }
-        .padding()
-        .background(.bar)
+        .padding(.horizontal)
+        .padding(.bottom, 8)
     }
 
     private var canAdvance: Bool {
