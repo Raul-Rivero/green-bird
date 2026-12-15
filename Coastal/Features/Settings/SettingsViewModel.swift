@@ -9,16 +9,17 @@ final class SettingsViewModel {
     var pendingCount = 0
     var isSyncing = false
 
-    func load(context: ModelContext) {
-        profile = (try? context.fetch(FetchDescriptor<UserProfileRecord>()))?.first?.toValue()
-        refreshPendingCount(context: context)
+    func load(context: ModelContext, userID: UUID?) {
+        profile = ((try? context.fetch(FetchDescriptor<UserProfileRecord>())) ?? [])
+            .first { $0.id == userID }?.toValue()
+        refreshPendingCount(context: context, userID: userID)
     }
 
-    func sync(context: ModelContext, uploader: any SightingUploader) async {
+    func sync(context: ModelContext, uploader: any SightingUploader, userID: UUID?) async {
         isSyncing = true
-        await SyncCoordinator.syncPending(context: context, uploader: uploader)
+        await SyncCoordinator.syncPending(context: context, uploader: uploader, userID: userID)
         isSyncing = false
-        refreshPendingCount(context: context)
+        refreshPendingCount(context: context, userID: userID)
     }
 
     func signOut(using auth: AuthProvider, onSignOut: @MainActor () -> Void) async {
@@ -26,12 +27,7 @@ final class SettingsViewModel {
         onSignOut()
     }
 
-    private func refreshPendingCount(context: ModelContext) {
-        let pending = SyncStatus.pending.rawValue
-        let failed = SyncStatus.failed.rawValue
-        let descriptor = FetchDescriptor<SightingRecord>(
-            predicate: #Predicate { $0.syncStatusRaw == pending || $0.syncStatusRaw == failed }
-        )
-        pendingCount = (try? context.fetchCount(descriptor)) ?? 0
+    func refreshPendingCount(context: ModelContext, userID: UUID?) {
+        pendingCount = SightingRecord.unsynced(in: context, userID: userID).count
     }
 }

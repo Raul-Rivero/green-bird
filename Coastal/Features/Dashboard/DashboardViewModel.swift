@@ -18,11 +18,13 @@ final class DashboardViewModel {
         defer { isLoading = false }
 
         guard let session = await auth.currentSession() else {
-            loadFromCache(context: context)
             isOffline = true
-            refreshPendingCount(context: context)
             return
         }
+
+        // Show saved data first: on a weak signal the fetch can take a minute to fail.
+        loadFromCache(context: context, userID: session.userID)
+        refreshPendingCount(context: context, userID: session.userID)
 
         do {
             let fetchedProfile = try await profileProvider.profile(for: session.userID)
@@ -32,10 +34,9 @@ final class DashboardViewModel {
             isOffline = false
             cache(profile: fetchedProfile, tasks: fetchedTasks, context: context)
         } catch {
-            loadFromCache(context: context)
             isOffline = true
         }
-        refreshPendingCount(context: context)
+        refreshPendingCount(context: context, userID: session.userID)
     }
 
     var greeting: String {
@@ -48,11 +49,11 @@ final class DashboardViewModel {
         tasks.filter { $0.status == .pending }.sorted { $0.dueDate < $1.dueDate }
     }
 
-    private func loadFromCache(context: ModelContext) {
+    private func loadFromCache(context: ModelContext, userID: UUID) {
         let profiles = (try? context.fetch(FetchDescriptor<UserProfileRecord>())) ?? []
-        profile = profiles.first?.toValue()
+        profile = profiles.first { $0.id == userID }?.toValue()
         let taskRecords = (try? context.fetch(FetchDescriptor<VolunteerTaskRecord>())) ?? []
-        tasks = taskRecords.map { $0.toValue() }
+        tasks = taskRecords.map { $0.toValue() }.filter { $0.assignedToUserID == userID }
     }
 
     private func cache(profile: UserProfile, tasks: [VolunteerTask], context: ModelContext) {
@@ -68,12 +69,7 @@ final class DashboardViewModel {
         try? context.save()
     }
 
-    private func refreshPendingCount(context: ModelContext) {
-        let pending = SyncStatus.pending.rawValue
-        let failed = SyncStatus.failed.rawValue
-        let descriptor = FetchDescriptor<SightingRecord>(
-            predicate: #Predicate { $0.syncStatusRaw == pending || $0.syncStatusRaw == failed }
-        )
-        pendingSyncCount = (try? context.fetchCount(descriptor)) ?? 0
+    func refreshPendingCount(context: ModelContext, userID: UUID?) {
+        pendingSyncCount = SightingRecord.unsynced(in: context, userID: userID).count
     }
 }

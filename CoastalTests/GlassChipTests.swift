@@ -9,8 +9,8 @@ final class GlassChipTests: XCTestCase {
         XCTAssertTrue(chip.isSelected)
     }
 
-    func testUnselectedLabelStaysDarkOverSandInDarkMode() {
-        XCTAssertNotEqual(GlassChip.labelColor(isSelected: false), Color.primary)
+    func testLabelFollowsTheSurfaceInDarkMode() {
+        XCTAssertEqual(GlassChip.labelColor(isSelected: false), Color.primary)
         XCTAssertEqual(GlassChip.labelColor(isSelected: true), Color.white)
     }
 

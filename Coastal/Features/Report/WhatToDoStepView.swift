@@ -22,8 +22,14 @@ struct WhatToDoStepView: View {
                                     .font(AppFont.body.weight(.semibold))
                                 Text("No response protocol is on file for this selection. Your report will be saved and reviewed by a coordinator.")
                                     .font(AppFont.body).foregroundStyle(.secondary)
-                                Text("Report concerns to FWC Wildlife Alert: 888-404-3922")
-                                    .font(AppFont.body).foregroundStyle(.secondary)
+                                Link(destination: URL(string: "tel://8884043922")!) {
+                                    Label("Call FWC Wildlife Alert (888-404-3922)", systemImage: "phone.fill")
+                                        .font(AppFont.body.weight(.semibold))
+                                        .frame(maxWidth: .infinity)
+                                        .padding(.vertical, 12)
+                                }
+                                .buttonStyle(.glassProminent)
+                                .tint(Theme.oceanTeal)
                             }
                         }
                     }

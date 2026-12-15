@@ -1,10 +1,12 @@
 import Foundation
 import CoastalCore
 
-/// Plan-3 `SightingUploader`: no backend yet, so "upload" always succeeds.
-/// Supabase replaces this in Plan 4 behind the same protocol.
+/// Used when no backend is configured. Always fails, so reports stay on the
+/// device as unsent instead of being marked synced when nothing received them.
 struct LocalSightingUploader: SightingUploader {
+    struct NoBackend: Error {}
+
     func upload(_ sighting: Sighting) async throws {
-        // No-op success: the durable copy already lives in SwiftData.
+        throw NoBackend()
     }
 }

@@ -62,7 +62,7 @@ struct CaptureStepView: View {
             Task {
                 for item in items {
                     if let data = try? await item.loadTransferable(type: Data.self) {
-                        model.capturedPhotos.append(data)
+                        model.addPhoto(data)
                     }
                 }
                 pickerItems = []
@@ -75,7 +75,7 @@ struct CaptureStepView: View {
             }
         }
         .fullScreenCover(isPresented: $showCamera) {
-            CameraPicker { data in model.capturedPhotos.append(data) }
+            CameraPicker { data in model.addPhoto(data) }
                 .ignoresSafeArea()
         }
     }

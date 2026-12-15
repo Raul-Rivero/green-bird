@@ -28,8 +28,22 @@ struct IdentifyStepView: View {
             List {
                 Section {
                     Button(action: onAskAssistant) {
-                        Label("Not sure? Ask the Assistant", systemImage: "bubble.left.and.bubble.right.fill")
+                        Label("Get help identifying it", systemImage: "bubble.left.and.bubble.right.fill")
                             .foregroundStyle(Theme.oceanTeal)
+                    }
+                    Button { model.selectUnidentified() } label: {
+                        HStack {
+                            VStack(alignment: .leading) {
+                                Text("Not sure / not listed").foregroundStyle(Color.primary)
+                                Text("Report it as unidentified").font(AppFont.caption)
+                                    .foregroundStyle(Color.secondary)
+                            }
+                            Spacer()
+                            if model.isUnidentified {
+                                Image(systemName: "checkmark.circle.fill")
+                                    .foregroundStyle(Theme.conservationGreen)
+                            }
+                        }
                     }
                 }
                 ForEach(model.species(inCategory: category)) { species in
@@ -38,9 +52,9 @@ struct IdentifyStepView: View {
                     } label: {
                         HStack {
                             VStack(alignment: .leading) {
-                                Text(species.commonName).foregroundStyle(.primary)
+                                Text(species.commonName).foregroundStyle(Color.primary)
                                 Text(species.scientificName).font(AppFont.caption).italic()
-                                    .foregroundStyle(.secondary)
+                                    .foregroundStyle(Color.secondary)
                             }
                             Spacer()
                             if model.selectedSpeciesID == species.id {

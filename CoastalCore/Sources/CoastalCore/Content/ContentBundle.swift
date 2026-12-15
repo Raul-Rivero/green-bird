@@ -1,7 +1,7 @@
 import Foundation
 
 /// Holds the bundled reference content and provides lookups.
-public struct ContentBundle: Sendable {
+public struct ContentBundle: Sendable, Equatable {
     public let species: [Species]
     public let protocols: [ResponseProtocol]
 

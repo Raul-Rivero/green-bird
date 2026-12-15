@@ -24,22 +24,28 @@ public struct SupabaseSightingUploader: SightingUploader {
 
     public func upload(_ sighting: Sighting) async throws {
         guard let uid = await reporterUserID() else { throw UploaderError.notSignedIn }
+        if let owner = sighting.reporterUserID, owner != uid { throw UploaderError.differentReporter }
 
-        var paths: [String] = []
-        for name in sighting.photoFilenames {
-            let path = "\(uid.uuidString)/\(sighting.id.uuidString)/\(name)"
-            if let bytes = photos.data(named: name) {
-                _ = try await client.storage.from(bucket).upload(
-                    path,
-                    data: bytes,
-                    options: FileOptions(contentType: "image/jpeg", upsert: true))
-            }
-            paths.append(path)
+        let files = availablePhotos(for: sighting, userID: uid)
+        for file in files {
+            _ = try await client.storage.from(bucket).upload(
+                file.path,
+                data: file.data,
+                options: FileOptions(contentType: "image/jpeg", upsert: true))
         }
 
-        let row = SightingRow(from: sighting, reporterUserID: uid, photoPaths: paths)
+        let row = SightingRow(from: sighting, reporterUserID: uid, photoPaths: files.map(\.path))
         try await client.from("sightings").upsert(row, onConflict: "id").execute()
     }
 
-    enum UploaderError: Error { case notSignedIn }
+    /// Photos still on disk, with their storage paths. The user folder must be lowercase
+    /// to match `auth.uid()::text` in the storage policy.
+    func availablePhotos(for sighting: Sighting, userID: UUID) -> [(path: String, data: Data)] {
+        sighting.photoFilenames.compactMap { name in
+            guard let data = photos.data(named: name) else { return nil }
+            return ("\(userID.uuidString.lowercased())/\(sighting.id.uuidString.lowercased())/\(name)", data)
+        }
+    }
+
+    enum UploaderError: Error { case notSignedIn, differentReporter }
 }

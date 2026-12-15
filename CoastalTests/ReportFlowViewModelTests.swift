@@ -39,7 +39,6 @@ final class ReportFlowViewModelTests: XCTestCase {
     @MainActor
     func testSaveWritesRecordAndEnqueues() async throws {
         let context = try inMemoryContext()
-        let uploader = SpyUploader()
         let store = PhotoStore(directory: FileManager.default.temporaryDirectory
             .appendingPathComponent(UUID().uuidString, isDirectory: true))
 
@@ -53,8 +52,7 @@ final class ReportFlowViewModelTests: XCTestCase {
         model.capturedPhotos = [Data([0x01, 0x02])]
         model.resolveProtocol()
 
-        let queue = SyncQueue(uploader: uploader)
-        await model.save(context: context, photoStore: store, syncQueue: queue)
+        model.save(context: context, photoStore: store, reporterUserID: nil)
 
         let records = try context.fetch(FetchDescriptor<SightingRecord>())
         XCTAssertEqual(records.count, 1)
@@ -64,16 +62,12 @@ final class ReportFlowViewModelTests: XCTestCase {
         XCTAssertEqual(saved.shownProtocolID, "manatee-injured")
         XCTAssertEqual(saved.photoFilenames.count, 1)
         XCTAssertEqual(saved.syncStatus, .pending)
-        let pending = await queue.pendingCount()
-        XCTAssertEqual(pending, 1)
         XCTAssertTrue(model.didSave)
-        XCTAssertTrue(uploader.uploaded.isEmpty)
     }
 
     @MainActor
     func testSaveIsNoOpWhenSpeciesNotSelected() async throws {
         let context = try inMemoryContext()
-        let uploader = SpyUploader()
         let store = PhotoStore(directory: FileManager.default.temporaryDirectory
             .appendingPathComponent(UUID().uuidString, isDirectory: true))
 
@@ -83,13 +77,10 @@ final class ReportFlowViewModelTests: XCTestCase {
         model.condition = .injured
         model.notes = "No species set"
 
-        let queue = SyncQueue(uploader: uploader)
-        await model.save(context: context, photoStore: store, syncQueue: queue)
+        model.save(context: context, photoStore: store, reporterUserID: nil)
 
         let records = try context.fetch(FetchDescriptor<SightingRecord>())
         XCTAssertEqual(records.count, 0)
-        let pending = await queue.pendingCount()
-        XCTAssertEqual(pending, 0)
         XCTAssertFalse(model.didSave)
     }
 

@@ -26,7 +26,7 @@ final class SightingsViewModelTests: XCTestCase {
         try context.save()
 
         let model = SightingsViewModel()
-        model.load(context: context)
+        model.load(context: context, userID: nil)
         XCTAssertEqual(model.sightings.first?.speciesID, "b")
         XCTAssertEqual(model.sightings.count, 2)
     }
@@ -35,7 +35,7 @@ final class SightingsViewModelTests: XCTestCase {
     func testEmptyByDefault() throws {
         let context = try inMemoryContext()
         let model = SightingsViewModel()
-        model.load(context: context)
+        model.load(context: context, userID: nil)
         XCTAssertTrue(model.sightings.isEmpty)
     }
 }

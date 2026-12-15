@@ -21,7 +21,7 @@ final class SyncCoordinatorTests: XCTestCase {
         try context.save()
 
         let uploader = SpyUploader()
-        let count = await SyncCoordinator.syncPending(context: context, uploader: uploader)
+        let count = await SyncCoordinator.syncPending(context: context, uploader: uploader, userID: nil)
 
         XCTAssertEqual(count, 1)
         XCTAssertEqual(uploader.uploaded.count, 1)
@@ -37,7 +37,7 @@ final class SyncCoordinatorTests: XCTestCase {
 
         let uploader = SpyUploader()
         uploader.shouldFail = true
-        _ = await SyncCoordinator.syncPending(context: context, uploader: uploader)
+        _ = await SyncCoordinator.syncPending(context: context, uploader: uploader, userID: nil)
 
         let records = try context.fetch(FetchDescriptor<SightingRecord>())
         XCTAssertEqual(records.first?.syncStatusRaw, SyncStatus.failed.rawValue)

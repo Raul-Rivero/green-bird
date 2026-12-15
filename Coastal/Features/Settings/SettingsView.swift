@@ -8,6 +8,7 @@ struct SettingsView: View {
     @Environment(\.sightingUploader) private var sightingUploader
     @Environment(\.modelContext) private var context
     @Environment(\.authProvider) private var auth
+    @Environment(\.currentUserID) private var userID
     @Environment(\.onSignOut) private var onSignOut
 
     @State private var model = SettingsViewModel()
@@ -27,7 +28,7 @@ struct SettingsView: View {
                     LabeledContent("Pending reports", value: "\(model.pendingCount)")
                     Button {
                         Task {
-                            await model.sync(context: context, uploader: sightingUploader)
+                            await model.sync(context: context, uploader: sightingUploader, userID: userID)
                         }
                     } label: {
                         if model.isSyncing {
@@ -62,7 +63,10 @@ struct SettingsView: View {
                     Button("Done") { dismiss() }
                 }
             }
-            .onAppear { model.load(context: context) }
+            .onAppear { model.load(context: context, userID: userID) }
+            .onReceive(NotificationCenter.default.publisher(for: .sightingsDidSync)) { _ in
+                model.refreshPendingCount(context: context, userID: userID)
+            }
         }
     }
 }

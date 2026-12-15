@@ -14,6 +14,8 @@ public struct Sighting: Codable, Identifiable, Equatable, Hashable, Sendable {
     /// The protocol that was shown to the volunteer, for audit.
     public var shownProtocolID: String?
     public var syncStatus: SyncStatus
+    /// The volunteer who made the report; only they may upload it.
+    public var reporterUserID: UUID?
 
     public init(
         id: UUID = UUID(),
@@ -25,7 +27,8 @@ public struct Sighting: Codable, Identifiable, Equatable, Hashable, Sendable {
         timestamp: Date = Date(),
         photoFilenames: [String] = [],
         shownProtocolID: String? = nil,
-        syncStatus: SyncStatus = .pending
+        syncStatus: SyncStatus = .pending,
+        reporterUserID: UUID? = nil
     ) {
         self.id = id
         self.speciesID = speciesID
@@ -37,5 +40,6 @@ public struct Sighting: Codable, Identifiable, Equatable, Hashable, Sendable {
         self.photoFilenames = photoFilenames
         self.shownProtocolID = shownProtocolID
         self.syncStatus = syncStatus
+        self.reporterUserID = reporterUserID
     }
 }

@@ -32,6 +32,13 @@ final class ContentStore {
         self.cacheURL = cacheURL
     }
 
+    /// Content already on the device (cache, else bundled). Never waits on the network.
+    func localBundle() -> ContentBundle {
+        loadCache()?.bundle
+            ?? (try? ContentBundle.loadBundled())
+            ?? ContentBundle(species: [], protocols: [])
+    }
+
     func resolvedBundle(using provider: ContentProvider) async -> ContentBundle {
         let cached = loadCache()
         do {
@@ -41,8 +48,7 @@ final class ContentStore {
             saveCache(CachedDTO(version: serverVersion, bundle: fresh))
             return fresh
         } catch {
-            if let cached { return cached.bundle }
-            return (try? ContentBundle.loadBundled()) ?? ContentBundle(species: [], protocols: [])
+            return localBundle()
         }
     }
 

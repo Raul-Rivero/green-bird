@@ -17,6 +17,7 @@ final class SightingRecord {
     var photoFilenames: [String]
     var shownProtocolID: String?
     var syncStatusRaw: String
+    var reporterUserID: UUID?
 
     init(from sighting: Sighting) {
         id = sighting.id
@@ -29,6 +30,23 @@ final class SightingRecord {
         photoFilenames = sighting.photoFilenames
         shownProtocolID = sighting.shownProtocolID
         syncStatusRaw = sighting.syncStatus.rawValue
+        reporterUserID = sighting.reporterUserID
+    }
+
+    /// Whether the report belongs to `userID`. Reports with no owner predate
+    /// ownership tracking and belong to whoever is signed in.
+    func belongs(to userID: UUID?) -> Bool {
+        reporterUserID == nil || reporterUserID == userID
+    }
+
+    /// The volunteer's reports that still have to upload.
+    static func unsynced(in context: ModelContext, userID: UUID?) -> [SightingRecord] {
+        let pending = SyncStatus.pending.rawValue
+        let failed = SyncStatus.failed.rawValue
+        let descriptor = FetchDescriptor<SightingRecord>(
+            predicate: #Predicate { $0.syncStatusRaw == pending || $0.syncStatusRaw == failed }
+        )
+        return ((try? context.fetch(descriptor)) ?? []).filter { $0.belongs(to: userID) }
     }
 
     func toValue() -> Sighting {
@@ -42,7 +60,8 @@ final class SightingRecord {
             timestamp: timestamp,
             photoFilenames: photoFilenames,
             shownProtocolID: shownProtocolID,
-            syncStatus: SyncStatus(rawValue: syncStatusRaw) ?? .pending
+            syncStatus: SyncStatus(rawValue: syncStatusRaw) ?? .pending,
+            reporterUserID: reporterUserID
         )
     }
 }

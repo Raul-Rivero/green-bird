@@ -4,14 +4,19 @@ import CoastalCore
 /// The beach palette, defined once and applied across all sections.
 enum Theme {
     // Surfaces & brand
-    static let sand = Color(hex: "#f4ecd8")
-    static let oceanTeal = Color(hex: "#1b7a8c")
+    static let sand = adaptive(light: "#f4ecd8", dark: "#1d1a14")
+    static let surface = adaptive(light: "#ffffff", dark: "#2b2720")
+    static let oceanTeal = adaptive(light: "#1b7a8c", dark: "#2f97ab")
     static let conservationGreen = Color(hex: "#3fa34d")
 
     // Urgency framing (driven by UrgencyLevel)
     static let urgent = Color(hex: "#c0392b")
     static let caution = Color(hex: "#d4a017")
     static let info = oceanTeal
+
+    private static func adaptive(light: String, dark: String) -> Color {
+        Color(uiColor: UIColor { $0.userInterfaceStyle == .dark ? UIColor(Color(hex: dark)) : UIColor(Color(hex: light)) })
+    }
 
     /// Maps an expert protocol's urgency to its banner color.
     static func color(for urgency: UrgencyLevel) -> Color {

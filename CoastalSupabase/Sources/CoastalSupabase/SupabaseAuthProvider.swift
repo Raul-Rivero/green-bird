@@ -8,7 +8,10 @@ public struct SupabaseAuthProvider: AuthProvider {
     public init(client: SupabaseClient) { self.client = client }
 
     public func currentSession() async -> AuthSession? {
-        guard let session = try? await client.auth.session else { return nil }
+        // The stored session, even if its token has expired: `auth.session` would need
+        // the network to refresh it and lock volunteers out offline. Requests refresh
+        // the token themselves, and the SDK deletes the session if the server revokes it.
+        guard let session = client.auth.currentSession else { return nil }
         return AuthSession(userID: session.user.id, token: session.accessToken)
     }
 

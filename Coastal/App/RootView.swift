@@ -17,7 +17,7 @@ struct RootView: View {
                 .tabItem { Label("Guide", systemImage: "book.fill") }
                 .tag(Tab.guide)
 
-            NavigationStack { ReportView() }
+            NavigationStack { ReportView(selection: $selection) }
                 .tabItem { Label("Report", systemImage: "plus.circle.fill") }
                 .tag(Tab.report)
 

@@ -5,6 +5,7 @@ import CoastalCore
 struct SightingsView: View {
     @Environment(\.contentBundle) private var contentBundle
     @Environment(\.modelContext) private var context
+    @Environment(\.currentUserID) private var userID
     @State private var model = SightingsViewModel()
 
     var body: some View {
@@ -29,7 +30,10 @@ struct SightingsView: View {
         }
         .navigationTitle("My Sightings")
         .navigationDestination(for: Sighting.self) { SightingDetailView(sighting: $0) }
-        .onAppear { model.load(context: context) }
+        .onAppear { model.load(context: context, userID: userID) }
+        .onReceive(NotificationCenter.default.publisher(for: .sightingsDidSync)) { _ in
+            model.load(context: context, userID: userID)
+        }
     }
 
     private func row(_ sighting: Sighting) -> some View {
@@ -54,8 +58,8 @@ struct SightingsView: View {
             Label("Synced", systemImage: "checkmark.icloud.fill")
                 .font(AppFont.caption).foregroundStyle(Theme.conservationGreen)
         case .failed:
-            Label("Failed", systemImage: "exclamationmark.icloud.fill")
-                .font(AppFont.caption).foregroundStyle(Theme.urgent)
+            Label("Will retry", systemImage: "exclamationmark.icloud.fill")
+                .font(AppFont.caption).foregroundStyle(.secondary)
         case .pending, .syncing:
             Label("Pending", systemImage: "arrow.triangle.2.circlepath")
                 .font(AppFont.caption).foregroundStyle(.secondary)

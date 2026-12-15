@@ -6,9 +6,8 @@ struct GlassChip: View {
     let isSelected: Bool
     let action: () -> Void
 
-    /// Unselected labels use fixed dark ink: chips sit over light sand even in dark mode.
     static func labelColor(isSelected: Bool) -> Color {
-        isSelected ? .white : .black.opacity(0.85)
+        isSelected ? .white : .primary
     }
 
     var body: some View {

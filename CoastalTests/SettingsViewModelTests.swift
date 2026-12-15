@@ -21,7 +21,7 @@ final class SettingsViewModelTests: XCTestCase {
         try context.save()
 
         let model = SettingsViewModel()
-        model.load(context: context)
+        model.load(context: context, userID: SampleData.profile.id)
         XCTAssertEqual(model.profile?.email, "maria@example.org")
     }
 }

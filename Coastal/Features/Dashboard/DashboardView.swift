@@ -9,6 +9,8 @@ struct DashboardView: View {
     @Environment(\.profileProvider) private var profileProvider
     @Environment(\.modelContext) private var context
 
+    @Environment(\.currentUserID) private var userID
+
     @State private var model = DashboardViewModel()
     @State private var showSettings = false
 
@@ -68,6 +70,9 @@ struct DashboardView: View {
                 }
                 .accessibilityLabel("Settings")
             }
+        }
+        .onReceive(NotificationCenter.default.publisher(for: .sightingsDidSync)) { _ in
+            model.refreshPendingCount(context: context, userID: userID)
         }
         .sheet(isPresented: $showSettings) { SettingsView() }
         .task {

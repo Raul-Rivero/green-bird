@@ -21,7 +21,7 @@ struct AssessStepView: View {
                         } label: {
                             HStack {
                                 Text(Theme.displayName(for: condition))
-                                    .foregroundStyle(.primary)
+                                    .foregroundStyle(Color.primary)
                                 Spacer()
                                 if model.condition == condition {
                                     Image(systemName: "checkmark.circle.fill")
@@ -29,7 +29,7 @@ struct AssessStepView: View {
                                 }
                             }
                             .padding()
-                            .background(Color(.systemBackground),
+                            .background(Theme.surface,
                                         in: RoundedRectangle(cornerRadius: 12))
                         }
                     }

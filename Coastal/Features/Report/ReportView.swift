@@ -3,9 +3,12 @@ import SwiftData
 import CoastalCore
 
 struct ReportView: View {
+    @Binding var selection: Tab
+
     @Environment(\.contentBundle) private var contentBundle
     @Environment(\.speciesClassifier) private var speciesClassifier
     @Environment(\.sightingUploader) private var sightingUploader
+    @Environment(\.currentUserID) private var userID
     @Environment(\.modelContext) private var context
 
     @State private var model = ReportFlowViewModel()
@@ -23,6 +26,14 @@ struct ReportView: View {
         .navigationTitle(title)
         .navigationBarTitleDisplayMode(.inline)
         .onAppear { model.configure(bundle: contentBundle) }
+        .onChange(of: contentBundle) { _, bundle in model.configure(bundle: bundle) }
+        .alert("Report not saved", isPresented: Binding(
+            get: { model.saveError != nil }, set: { if !$0 { model.saveError = nil } }
+        )) {
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text(model.saveError ?? "")
+        }
     }
 
     @ViewBuilder private var stepContent: some View {
@@ -30,7 +41,7 @@ struct ReportView: View {
         case .capture:
             CaptureStepView(model: model, location: location)
         case .identify:
-            IdentifyStepView(model: model, onAskAssistant: { /* hand-off hint; Assistant is its own tab */ })
+            IdentifyStepView(model: model, onAskAssistant: { selection = .assistant })
                 .task { await model.runClassifier(speciesClassifier) }
         case .assess:
             AssessStepView(model: model)
@@ -85,13 +96,9 @@ struct ReportView: View {
 
     private func next() {
         if model.step == .whatToDo {
-            Task {
-                let queue = SyncQueue(uploader: sightingUploader)
-                await model.save(
-                    context: context,
-                    photoStore: PhotoStore(),
-                    syncQueue: queue
-                )
+            model.save(context: context, photoStore: PhotoStore(), reporterUserID: userID)
+            if model.didSave {
+                Task { await SyncCoordinator.syncPending(context: context, uploader: sightingUploader, userID: userID) }
             }
             return
         }

@@ -30,7 +30,17 @@ private struct OnSignOutKey: EnvironmentKey {
     static let defaultValue: @MainActor () -> Void = {}
 }
 
+private struct CurrentUserIDKey: EnvironmentKey {
+    static let defaultValue: UUID? = nil
+}
+
 extension EnvironmentValues {
+    /// The signed-in volunteer; scopes the log, pending count and uploads to them.
+    var currentUserID: UUID? {
+        get { self[CurrentUserIDKey.self] }
+        set { self[CurrentUserIDKey.self] = newValue }
+    }
+
     /// Sign-in / session seam. Stub now, Supabase in Plan 3.
     var authProvider: any AuthProvider {
         get { self[AuthProviderKey.self] }

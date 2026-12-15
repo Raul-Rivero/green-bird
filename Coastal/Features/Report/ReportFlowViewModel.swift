@@ -1,4 +1,5 @@
 import Foundation
+import UIKit
 import SwiftData
 import Observation
 import CoastalCore
@@ -18,7 +19,11 @@ final class ReportFlowViewModel {
     var manualLocationText: String = ""
 
     // Identify
-    var selectedSpeciesID: String?
+    var selectedSpeciesID: String? {
+        didSet { if selectedSpeciesID != nil { isUnidentified = false } }
+    }
+    /// The volunteer chose "Not sure / not listed" instead of a species.
+    private(set) var isUnidentified = false
     var classifierCandidates: [SpeciesCandidate] = []
     var isClassifying = false
 
@@ -30,6 +35,7 @@ final class ReportFlowViewModel {
 
     // Save
     private(set) var didSave = false
+    var saveError: String?
 
     private var bundle = ContentBundle(species: [], protocols: [])
 
@@ -48,7 +54,12 @@ final class ReportFlowViewModel {
         selectedSpeciesID.flatMap { bundle.species(withID: $0) }
     }
 
-    var canAdvanceFromIdentify: Bool { selectedSpeciesID != nil }
+    var canAdvanceFromIdentify: Bool { selectedSpeciesID != nil || isUnidentified }
+
+    func selectUnidentified() {
+        selectedSpeciesID = nil
+        isUnidentified = true
+    }
 
     /// Runs the (no-op this round) classifier and stores ranked candidates.
     func runClassifier(_ classifier: any SpeciesClassifier) async {
@@ -73,27 +84,42 @@ final class ReportFlowViewModel {
         resolvedProtocol = selector.select(speciesID: speciesID, condition: condition)
     }
 
-    /// Persists photos + the sighting to SwiftData and enqueues for sync.
-    func save(context: ModelContext, photoStore: PhotoStore, syncQueue: SyncQueue) async {
-        guard selectedSpeciesID != nil else { return }
+    /// Persists photos + the sighting as one unit. If anything can't be written the
+    /// report stays open with `saveError` set, so the volunteer can try again.
+    func save(context: ModelContext, photoStore: PhotoStore, reporterUserID: UUID?) {
+        guard canAdvanceFromIdentify else { return }
+        saveError = nil
         var filenames: [String] = []
-        for data in capturedPhotos {
-            if let name = try? photoStore.save(data) { filenames.append(name) }
+        var record: SightingRecord?
+        do {
+            for data in capturedPhotos { filenames.append(try photoStore.save(data)) }
+            let sighting = Sighting(
+                speciesID: selectedSpeciesID,
+                condition: condition,
+                notes: notes,
+                latitude: latitude,
+                longitude: longitude,
+                photoFilenames: filenames,
+                shownProtocolID: resolvedProtocol?.id,
+                syncStatus: .pending,
+                reporterUserID: reporterUserID
+            )
+            let newRecord = SightingRecord(from: sighting)
+            record = newRecord
+            context.insert(newRecord)
+            try context.save()
+            didSave = true
+        } catch {
+            if let record { context.delete(record) }
+            filenames.forEach(photoStore.delete(named:))
+            saveError = "Your report could not be saved. Free up some storage and try again."
         }
-        let sighting = Sighting(
-            speciesID: selectedSpeciesID,
-            condition: condition,
-            notes: notes,
-            latitude: latitude,
-            longitude: longitude,
-            photoFilenames: filenames,
-            shownProtocolID: resolvedProtocol?.id,
-            syncStatus: .pending
-        )
-        context.insert(SightingRecord(from: sighting))
-        try? context.save()
-        await syncQueue.enqueue(sighting)
-        didSave = true
+    }
+
+    /// Library photos are often HEIC; everything downstream expects JPEG.
+    func addPhoto(_ data: Data) {
+        guard let jpeg = UIImage(data: data)?.jpegData(compressionQuality: 0.8) else { return }
+        capturedPhotos.append(jpeg)
     }
 
     func reset() {
@@ -102,6 +128,8 @@ final class ReportFlowViewModel {
         notes = ""
         latitude = nil; longitude = nil; manualLocationText = ""
         selectedSpeciesID = nil
+        isUnidentified = false
+        saveError = nil
         classifierCandidates = []
         condition = .unknown
         resolvedProtocol = nil
