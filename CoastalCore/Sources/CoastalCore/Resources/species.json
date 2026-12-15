@@ -5,29 +5,173 @@
     "scientificName": "Caretta caretta",
     "category": "turtle",
     "protectedStatus": "protected",
-    "traits": ["large blocky head", "reddish-brown shell", "two claws per flipper"],
-    "referencePhotoNames": ["loggerhead-1"],
-    "protocolIDs": ["loggerhead-injured", "loggerhead-nesting", "loggerhead-unknown"]
+    "traits": [
+      "large head with strong jaws",
+      "reddish-brown, slightly heart-shaped shell",
+      "pale yellow underside"
+    ],
+    "referencePhotoNames": [
+      "loggerhead-1"
+    ],
+    "protocolIDs": [
+      "loggerhead-injured",
+      "loggerhead-stranded",
+      "loggerhead-entangled",
+      "loggerhead-dead",
+      "loggerhead-nesting",
+      "loggerhead-unknown"
+    ]
+  },
+  {
+    "id": "green-sea-turtle",
+    "commonName": "Green Sea Turtle",
+    "scientificName": "Chelonia mydas",
+    "category": "turtle",
+    "protectedStatus": "protected",
+    "traits": [
+      "small head for its body",
+      "dark brown, gray or olive shell",
+      "pale yellow to white underside"
+    ],
+    "referencePhotoNames": [
+      "green-turtle-1"
+    ],
+    "protocolIDs": [
+      "green-turtle-injured",
+      "green-turtle-stranded",
+      "green-turtle-entangled",
+      "green-turtle-dead",
+      "green-turtle-nesting",
+      "green-turtle-unknown"
+    ]
+  },
+  {
+    "id": "leatherback-sea-turtle",
+    "commonName": "Leatherback Sea Turtle",
+    "scientificName": "Dermochelys coriacea",
+    "category": "turtle",
+    "protectedStatus": "endangered",
+    "traits": [
+      "very large, often 5 to 6 feet long",
+      "black, rubbery back with no hard shell",
+      "seven ridges along the back",
+      "very long front flippers"
+    ],
+    "referencePhotoNames": [
+      "leatherback-1"
+    ],
+    "protocolIDs": [
+      "leatherback-injured",
+      "leatherback-stranded",
+      "leatherback-entangled",
+      "leatherback-dead",
+      "leatherback-nesting",
+      "leatherback-unknown"
+    ]
   },
   {
     "id": "west-indian-manatee",
     "commonName": "West Indian Manatee",
     "scientificName": "Trichechus manatus",
     "category": "manatee",
-    "protectedStatus": "endangered",
-    "traits": ["large grey body", "paddle-shaped tail", "wrinkled snout"],
-    "referencePhotoNames": ["manatee-1"],
-    "protocolIDs": ["manatee-injured", "manatee-unknown"]
+    "protectedStatus": "protected",
+    "traits": [
+      "large gray-brown body",
+      "wide, paddle-shaped tail",
+      "bristles around the muzzle"
+    ],
+    "referencePhotoNames": [
+      "manatee-1"
+    ],
+    "protocolIDs": [
+      "manatee-injured",
+      "manatee-stranded",
+      "manatee-entangled",
+      "manatee-dead",
+      "manatee-unknown"
+    ]
+  },
+  {
+    "id": "bottlenose-dolphin",
+    "commonName": "Bottlenose Dolphin",
+    "scientificName": "Tursiops truncatus",
+    "category": "other",
+    "protectedStatus": "protected",
+    "traits": [
+      "short, thick snout",
+      "gray back with a paler belly"
+    ],
+    "referencePhotoNames": [
+      "dolphin-1"
+    ],
+    "protocolIDs": [
+      "dolphin-injured",
+      "dolphin-stranded",
+      "dolphin-entangled",
+      "dolphin-dead",
+      "dolphin-unknown"
+    ]
+  },
+  {
+    "id": "brown-pelican",
+    "commonName": "Brown Pelican",
+    "scientificName": "Pelecanus occidentalis",
+    "category": "bird",
+    "protectedStatus": "protected",
+    "traits": [
+      "large gray-brown body",
+      "long bill with a big pouch",
+      "young birds are brown with a pale belly"
+    ],
+    "referencePhotoNames": [
+      "brown-pelican-1"
+    ],
+    "protocolIDs": [
+      "pelican-injured",
+      "pelican-entangled",
+      "pelican-dead",
+      "pelican-unknown"
+    ]
   },
   {
     "id": "staghorn-coral",
     "commonName": "Staghorn Coral",
     "scientificName": "Acropora cervicornis",
     "category": "coral",
-    "protectedStatus": "endangered",
-    "traits": ["antler-like branches", "amber to brown color"],
-    "referencePhotoNames": ["staghorn-1"],
-    "protocolIDs": ["staghorn-bleached", "staghorn-unknown"]
+    "protectedStatus": "protected",
+    "traits": [
+      "thin, antler-like branches",
+      "golden tan to pale brown",
+      "white branch tips"
+    ],
+    "referencePhotoNames": [
+      "staghorn-1"
+    ],
+    "protocolIDs": [
+      "staghorn-bleached",
+      "staghorn-injured",
+      "staghorn-unknown"
+    ]
+  },
+  {
+    "id": "elkhorn-coral",
+    "commonName": "Elkhorn Coral",
+    "scientificName": "Acropora palmata",
+    "category": "coral",
+    "protectedStatus": "protected",
+    "traits": [
+      "wide, flattened branches",
+      "golden tan to pale brown",
+      "white branch tips"
+    ],
+    "referencePhotoNames": [
+      "elkhorn-1"
+    ],
+    "protocolIDs": [
+      "elkhorn-bleached",
+      "elkhorn-injured",
+      "elkhorn-unknown"
+    ]
   },
   {
     "id": "red-lionfish",
@@ -35,8 +179,76 @@
     "scientificName": "Pterois volitans",
     "category": "invasive",
     "protectedStatus": "invasive",
-    "traits": ["red-white stripes", "fan-like venomous spines"],
-    "referencePhotoNames": ["lionfish-1"],
-    "protocolIDs": ["lionfish-unknown"]
+    "traits": [
+      "red, brown and white stripes",
+      "feathery, fan-like side fins",
+      "long separate spines along the back"
+    ],
+    "referencePhotoNames": [
+      "lionfish-1"
+    ],
+    "protocolIDs": [
+      "lionfish-unknown"
+    ]
+  },
+  {
+    "id": "portuguese-man-o-war",
+    "commonName": "Portuguese Man o' War",
+    "scientificName": "Physalia physalis",
+    "category": "jellyfish",
+    "protectedStatus": "common",
+    "traits": [
+      "blue, purple or pink gas-filled float",
+      "long bluish tentacles",
+      "drifts and cannot swim"
+    ],
+    "referencePhotoNames": [
+      "man-o-war-1"
+    ],
+    "protocolIDs": [
+      "man-o-war-unknown"
+    ]
+  },
+  {
+    "id": "southern-stingray",
+    "commonName": "Southern Stingray",
+    "scientificName": "Hypanus americanus",
+    "category": "ray",
+    "protectedStatus": "common",
+    "traits": [
+      "flat, diamond-shaped body with pointed corners",
+      "brown or gray back, white underside",
+      "long whip-like tail with a spine"
+    ],
+    "referencePhotoNames": [
+      "stingray-1"
+    ],
+    "protocolIDs": [
+      "stingray-entangled",
+      "stingray-dead",
+      "stingray-unknown"
+    ]
+  },
+  {
+    "id": "smalltooth-sawfish",
+    "commonName": "Smalltooth Sawfish",
+    "scientificName": "Pristis pectinata",
+    "category": "ray",
+    "protectedStatus": "endangered",
+    "traits": [
+      "long flat snout edged with teeth",
+      "shark-like body",
+      "olive-gray to brown back, white underside"
+    ],
+    "referencePhotoNames": [
+      "sawfish-1"
+    ],
+    "protocolIDs": [
+      "sawfish-injured",
+      "sawfish-stranded",
+      "sawfish-entangled",
+      "sawfish-dead",
+      "sawfish-unknown"
+    ]
   }
 ]

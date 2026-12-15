@@ -1,7 +1,6 @@
 import Foundation
 
-/// Deterministic sample data for the stub providers and previews.
-/// Replaced by real backend data in Plan 3.
+/// Sample data for demo mode (no backend configured), tests and previews.
 public enum SampleData {
     public static let userID = UUID(uuidString: "11111111-1111-1111-1111-111111111111")!
 
@@ -20,7 +19,7 @@ public enum SampleData {
             id: UUID(uuidString: "22222222-2222-2222-2222-222222222222")!,
             title: "Survey Lot 4 for new turtle nests",
             detail: "Walk the dune line and flag fresh crawls.",
-            dueDate: Date(timeIntervalSince1970: 1_781_337_600),
+            dueDate: Date(timeIntervalSinceNow: 4 * 3600),
             locationName: "Crandon Beach",
             latitude: 25.71,
             longitude: -80.16,
@@ -32,7 +31,7 @@ public enum SampleData {
             id: UUID(uuidString: "33333333-3333-3333-3333-333333333333")!,
             title: "Weekly reef-health photo log",
             detail: "Photograph the marked reef transect.",
-            dueDate: Date(timeIntervalSince1970: 1_783_929_600),
+            dueDate: Date(timeIntervalSinceNow: 2 * 86_400),
             locationName: "Biscayne National Park",
             kind: .photoLog,
             status: .pending,

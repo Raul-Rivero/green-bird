@@ -38,6 +38,21 @@ final class ContentStoreTests: XCTestCase {
         XCTAssertEqual(cached.species.map(\.id), ["x"])
     }
 
+    @MainActor
+    func testDemoModeNeverServesContentSavedByAnOlderBuild() async throws {
+        let url = Self.tempCache()
+        let old = Species(id: "old", commonName: "Old", scientificName: "O", category: .other,
+                          protectedStatus: .common, traits: [], referencePhotoNames: [], protocolIDs: [])
+        // Version 0 is the bundled content, so nothing saved under it may outlive an update.
+        _ = await ContentStore(cacheURL: url).resolvedBundle(
+            using: FixedContentProvider(version: 0, bundle: ContentBundle(species: [old], protocols: [])))
+        let updated = ContentStore(cacheURL: url)
+        let bundled = try ContentBundle.loadBundled()
+        XCTAssertEqual(updated.localBundle(), bundled)
+        let resolved = await updated.resolvedBundle(using: BundledContentProvider())
+        XCTAssertEqual(resolved, bundled)
+    }
+
     private static func tempCache() -> URL {
         FileManager.default.temporaryDirectory.appendingPathComponent("\(UUID()).json")
     }

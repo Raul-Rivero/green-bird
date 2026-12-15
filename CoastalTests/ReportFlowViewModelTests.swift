@@ -31,7 +31,7 @@ final class ReportFlowViewModelTests: XCTestCase {
         let model = ReportFlowViewModel()
         model.configure(bundle: bundle)
         model.selectedSpeciesID = "loggerhead-sea-turtle"
-        model.condition = .entangled  // no exact protocol → falls back to unknown
+        model.condition = .healthy  // no exact protocol → falls back to unknown
         model.resolveProtocol()
         XCTAssertEqual(model.resolvedProtocol?.id, "loggerhead-unknown")
     }

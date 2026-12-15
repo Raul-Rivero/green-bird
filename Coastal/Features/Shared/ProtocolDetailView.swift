@@ -1,9 +1,9 @@
 import SwiftUI
 import CoastalCore
 
-/// Displays one expert-authored response protocol: urgency banner, do's,
+/// Displays one response protocol: urgency banner, do's,
 /// don'ts, and a tap-to-call contact. Reused by Encyclopedia and the Report
-/// "What to do" step. Content is expert-authored, never AI-generated.
+/// "What to do" step. Content is summarized from the official sources in docs/SOURCES.md.
 struct ProtocolDetailView: View {
     let responseProtocol: ResponseProtocol
 

@@ -2,7 +2,7 @@ import SwiftUI
 import CoastalCore
 
 /// Visual-only identification helper this iteration. It points to encyclopedia
-/// entries and expert protocols; it never invents care advice. A real assistant
+/// entries and response protocols; it never invents care advice. A real assistant
 /// is a later phase.
 struct AssistantView: View {
     @Environment(\.contentBundle) private var contentBundle
@@ -11,9 +11,9 @@ struct AssistantView: View {
         ("How do I identify what I found?",
          "Open the Field Guide and filter by category. Compare the key traits listed on each entry to what you're seeing."),
         ("The animal looks hurt — what do I do?",
-         "Start a report. After you pick the species and its condition, you'll see the expert-authored protocol with do's, don'ts, and a tap-to-call contact."),
+         "Start a report. After you pick the species and its condition, you'll see the protocol for it, with do's, don'ts, and a tap-to-call contact."),
         ("Can you tell me how to treat an injured animal?",
-         "No — care guidance is expert-authored only and comes from the response protocols. Never attempt treatment yourself; call the contact listed in the protocol.")
+         "No — this app only shows guidance summarized from official sources. Never attempt treatment yourself; call the contact listed in the protocol.")
     ]
 
     var body: some View {
@@ -25,7 +25,7 @@ struct AssistantView: View {
                         VStack(alignment: .leading, spacing: 8) {
                             Label("Identification helper", systemImage: "bubble.left.and.bubble.right.fill")
                                 .font(AppFont.title).foregroundStyle(Theme.oceanTeal)
-                            Text("I can point you to the right field-guide entry and expert protocol. I never invent care advice.")
+                            Text("I can point you to the right field-guide entry and response protocol. I never invent care advice.")
                                 .font(AppFont.body).foregroundStyle(.secondary)
                         }
                     }

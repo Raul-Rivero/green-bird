@@ -42,12 +42,16 @@ struct SettingsView: View {
 
                 Section("Offline content") {
                     LabeledContent("Species entries", value: "\(contentBundle.species.count)")
-                    LabeledContent("Expert protocols", value: "\(contentBundle.protocols.count)")
+                    LabeledContent("Response protocols", value: "\(contentBundle.protocols.count)")
                 }
 
-                Section("About") {
+                Section {
                     LabeledContent("App", value: "Coastal 0.1.0")
-                    LabeledContent("Content version", value: "bundled")
+                    NavigationLink("Photo credits") { PhotoCreditsView() }
+                } header: {
+                    Text("About")
+                } footer: {
+                    Text("Guidance is summarized from official sources and has not been reviewed by a marine expert. Coastal is not affiliated with any agency.")
                 }
 
                 Section {

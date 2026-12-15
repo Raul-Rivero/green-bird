@@ -26,9 +26,9 @@ final class EncyclopediaViewModelTests: XCTestCase {
     func testAvailableCategoriesAreOnlyThosePresent() {
         let model = EncyclopediaViewModel()
         model.configure(bundle: bundle)
-        // Bundled content has turtle, manatee, coral, invasive.
+        // Bundled content has no plants.
         XCTAssertTrue(model.availableCategories.contains(.coral))
-        XCTAssertFalse(model.availableCategories.contains(.bird))
+        XCTAssertFalse(model.availableCategories.contains(.plant))
     }
 
     @MainActor

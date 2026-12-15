@@ -20,7 +20,7 @@ struct WhatToDoStepView: View {
                             VStack(alignment: .leading, spacing: 8) {
                                 Label("No specific protocol available", systemImage: "info.circle.fill")
                                     .font(AppFont.body.weight(.semibold))
-                                Text("No response protocol is on file for this selection. Your report will be saved and reviewed by a coordinator.")
+                                Text("No response protocol is on file for this selection. You can still save your report.")
                                     .font(AppFont.body).foregroundStyle(.secondary)
                                 Link(destination: URL(string: "tel://8884043922")!) {
                                     Label("Call FWC Wildlife Alert (888-404-3922)", systemImage: "phone.fill")

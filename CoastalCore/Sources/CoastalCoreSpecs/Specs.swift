@@ -83,7 +83,7 @@ func runContentSpecs(_ h: Harness) {
     h.isNil(bundle.species(withID: "does-not-exist"), "Unknown species ID returns nil")
 
     let protos = bundle.protocols(forSpeciesID: "loggerhead-sea-turtle")
-    h.equal(protos.count, 3, "Loggerhead has 3 protocols")
+    h.equal(protos.count, 6, "Loggerhead has 6 protocols")
     h.expect(protos.allSatisfy { $0.speciesID == "loggerhead-sea-turtle" },
              "All returned protocols belong to the species")
 
@@ -125,7 +125,7 @@ func runSelectorSpecs(_ h: Harness) {
 
     h.equal(selector.select(speciesID: "loggerhead-sea-turtle", condition: .injured)?.id,
             "loggerhead-injured", "Exact match on species + condition")
-    h.equal(selector.select(speciesID: "loggerhead-sea-turtle", condition: .entangled)?.id,
+    h.equal(selector.select(speciesID: "loggerhead-sea-turtle", condition: .healthy)?.id,
             "loggerhead-unknown", "Falls back to unknown-condition protocol")
     h.isNil(selector.select(speciesID: "no-such-species", condition: .injured),
             "Returns nil when species has no protocols")

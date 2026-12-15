@@ -1,6 +1,6 @@
 import Foundation
 
-/// Expert-authored, safety-critical guidance for a species + condition.
+/// Safety-critical guidance, summarized from official sources, for a species + condition.
 /// Never AI-generated. Bundled, read-only.
 public struct ResponseProtocol: Codable, Identifiable, Equatable, Sendable {
     public let id: String

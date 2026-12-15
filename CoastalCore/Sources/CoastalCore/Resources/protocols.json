@@ -4,8 +4,73 @@
     "speciesID": "loggerhead-sea-turtle",
     "condition": "injured",
     "urgency": "urgent",
-    "dos": ["Keep a safe distance", "Note exact location and time", "Stay until help arrives if safe"],
-    "donts": ["Do not touch or move the turtle", "Do not push it back into the water", "Do not pour water on it"],
+    "dos": [
+      "Call FWC Wildlife Alert right away",
+      "Stay at least 50 yards back and keep pets away",
+      "Give the exact location, turtle size and nearest access point",
+      "Stay nearby until help arrives"
+    ],
+    "donts": [
+      "Do not touch or move the turtle",
+      "Do not push it back into the water",
+      "Do not try to rescue it yourself"
+    ],
+    "contactName": "FWC Wildlife Alert",
+    "contactPhone": "888-404-3922"
+  },
+  {
+    "id": "loggerhead-stranded",
+    "speciesID": "loggerhead-sea-turtle",
+    "condition": "stranded",
+    "urgency": "urgent",
+    "dos": [
+      "Call FWC Wildlife Alert, even if the turtle looks dead",
+      "Stay at least 50 yards back and keep pets away",
+      "Give the exact location, turtle size and nearest access point",
+      "Stay nearby until help arrives"
+    ],
+    "donts": [
+      "Do not push it back into the water",
+      "Do not touch or move the turtle",
+      "Do not assume a still turtle is dead"
+    ],
+    "contactName": "FWC Wildlife Alert",
+    "contactPhone": "888-404-3922"
+  },
+  {
+    "id": "loggerhead-entangled",
+    "speciesID": "loggerhead-sea-turtle",
+    "condition": "entangled",
+    "urgency": "urgent",
+    "dos": [
+      "Call FWC Wildlife Alert right away and follow their instructions",
+      "If you hooked it, reel in slack gently and keep its head able to reach air",
+      "Stay until help arrives"
+    ],
+    "donts": [
+      "Do not lift the turtle by the hook or line",
+      "Do not pull out the hook or line",
+      "Do not get in the water to free it",
+      "Do not put your hands near its mouth or flippers"
+    ],
+    "contactName": "FWC Wildlife Alert",
+    "contactPhone": "888-404-3922"
+  },
+  {
+    "id": "loggerhead-dead",
+    "speciesID": "loggerhead-sea-turtle",
+    "condition": "dead",
+    "urgency": "urgent",
+    "dos": [
+      "Call FWC Wildlife Alert, because a still turtle may be alive",
+      "Give the exact location, size and nearest access point",
+      "Say if the turtle has spray paint on it",
+      "Stay at least 50 yards back and keep pets away"
+    ],
+    "donts": [
+      "Do not touch or move the turtle",
+      "Do not put it back in the water"
+    ],
     "contactName": "FWC Wildlife Alert",
     "contactPhone": "888-404-3922"
   },
@@ -14,8 +79,18 @@
     "speciesID": "loggerhead-sea-turtle",
     "condition": "nesting",
     "urgency": "caution",
-    "dos": ["Stay well back and quiet", "Turn off white lights and flash"],
-    "donts": ["Do not disturb the nest", "Do not shine lights at the turtle"],
+    "dos": [
+      "Stay at least 50 feet back and keep quiet",
+      "Keep flashlights, phone lights and camera flash off",
+      "Let hatchlings crawl to the sea on their own",
+      "Call FWC if hatchlings head away from the water or look stranded",
+      "Call FWC if anyone disturbs a turtle or nest"
+    ],
+    "donts": [
+      "Do not touch the turtle, eggs or hatchlings",
+      "Do not pick up hatchlings or put them in the sea",
+      "Do not dig in a nest or enter a marked nest area"
+    ],
     "contactName": "FWC Wildlife Alert",
     "contactPhone": "888-404-3922"
   },
@@ -24,8 +99,242 @@
     "speciesID": "loggerhead-sea-turtle",
     "condition": "unknown",
     "urgency": "caution",
-    "dos": ["Observe from a distance", "Log the sighting"],
-    "donts": ["Do not approach or touch"],
+    "dos": [
+      "Watch from a distance",
+      "Call FWC if it is hurt, tangled, stranded or not moving",
+      "In a boat, slow down and shift to neutral if it is close"
+    ],
+    "donts": [
+      "Do not touch, chase or feed the turtle",
+      "Do not push a beached turtle into the water",
+      "Do not shine lights at it at night"
+    ],
+    "contactName": "FWC Wildlife Alert",
+    "contactPhone": "888-404-3922"
+  },
+  {
+    "id": "green-turtle-injured",
+    "speciesID": "green-sea-turtle",
+    "condition": "injured",
+    "urgency": "urgent",
+    "dos": [
+      "Call FWC Wildlife Alert right away",
+      "Stay at least 50 yards back and keep pets away",
+      "Give the exact location, turtle size and nearest access point",
+      "Stay nearby until help arrives"
+    ],
+    "donts": [
+      "Do not touch or move the turtle",
+      "Do not push it back into the water",
+      "Do not try to rescue it yourself"
+    ],
+    "contactName": "FWC Wildlife Alert",
+    "contactPhone": "888-404-3922"
+  },
+  {
+    "id": "green-turtle-stranded",
+    "speciesID": "green-sea-turtle",
+    "condition": "stranded",
+    "urgency": "urgent",
+    "dos": [
+      "Call FWC Wildlife Alert, even if the turtle looks dead",
+      "Stay at least 50 yards back and keep pets away",
+      "Give the exact location, turtle size and nearest access point",
+      "Stay nearby until help arrives"
+    ],
+    "donts": [
+      "Do not push it back into the water",
+      "Do not touch or move the turtle",
+      "Do not assume a still turtle is dead"
+    ],
+    "contactName": "FWC Wildlife Alert",
+    "contactPhone": "888-404-3922"
+  },
+  {
+    "id": "green-turtle-entangled",
+    "speciesID": "green-sea-turtle",
+    "condition": "entangled",
+    "urgency": "urgent",
+    "dos": [
+      "Call FWC Wildlife Alert right away and follow their instructions",
+      "If you hooked it, reel in slack gently and keep its head able to reach air",
+      "Stay until help arrives"
+    ],
+    "donts": [
+      "Do not lift the turtle by the hook or line",
+      "Do not pull out the hook or line",
+      "Do not get in the water to free it",
+      "Do not put your hands near its mouth or flippers"
+    ],
+    "contactName": "FWC Wildlife Alert",
+    "contactPhone": "888-404-3922"
+  },
+  {
+    "id": "green-turtle-dead",
+    "speciesID": "green-sea-turtle",
+    "condition": "dead",
+    "urgency": "urgent",
+    "dos": [
+      "Call FWC Wildlife Alert, because a still turtle may be alive",
+      "Give the exact location, size and nearest access point",
+      "Say if the turtle has spray paint on it",
+      "Stay at least 50 yards back and keep pets away"
+    ],
+    "donts": [
+      "Do not touch or move the turtle",
+      "Do not put it back in the water"
+    ],
+    "contactName": "FWC Wildlife Alert",
+    "contactPhone": "888-404-3922"
+  },
+  {
+    "id": "green-turtle-nesting",
+    "speciesID": "green-sea-turtle",
+    "condition": "nesting",
+    "urgency": "caution",
+    "dos": [
+      "Stay at least 50 feet back and keep quiet",
+      "Keep flashlights, phone lights and camera flash off",
+      "Let hatchlings crawl to the sea on their own",
+      "Call FWC if hatchlings head away from the water or look stranded",
+      "Call FWC if anyone disturbs a turtle or nest"
+    ],
+    "donts": [
+      "Do not touch the turtle, eggs or hatchlings",
+      "Do not pick up hatchlings or put them in the sea",
+      "Do not dig in a nest or enter a marked nest area"
+    ],
+    "contactName": "FWC Wildlife Alert",
+    "contactPhone": "888-404-3922"
+  },
+  {
+    "id": "green-turtle-unknown",
+    "speciesID": "green-sea-turtle",
+    "condition": "unknown",
+    "urgency": "caution",
+    "dos": [
+      "Watch from a distance",
+      "Call FWC if it is hurt, tangled, stranded or not moving",
+      "In a boat, slow down and shift to neutral if it is close"
+    ],
+    "donts": [
+      "Do not touch, chase or feed the turtle",
+      "Do not push a beached turtle into the water",
+      "Do not shine lights at it at night"
+    ],
+    "contactName": "FWC Wildlife Alert",
+    "contactPhone": "888-404-3922"
+  },
+  {
+    "id": "leatherback-injured",
+    "speciesID": "leatherback-sea-turtle",
+    "condition": "injured",
+    "urgency": "urgent",
+    "dos": [
+      "Call FWC Wildlife Alert right away",
+      "Stay at least 50 yards back and keep pets away",
+      "Give the exact location, turtle size and nearest access point",
+      "Stay nearby until help arrives"
+    ],
+    "donts": [
+      "Do not touch or move the turtle",
+      "Do not push it back into the water",
+      "Do not try to rescue it yourself"
+    ],
+    "contactName": "FWC Wildlife Alert",
+    "contactPhone": "888-404-3922"
+  },
+  {
+    "id": "leatherback-stranded",
+    "speciesID": "leatherback-sea-turtle",
+    "condition": "stranded",
+    "urgency": "urgent",
+    "dos": [
+      "Call FWC Wildlife Alert, even if the turtle looks dead",
+      "Stay at least 50 yards back and keep pets away",
+      "Give the exact location, turtle size and nearest access point",
+      "Stay nearby until help arrives"
+    ],
+    "donts": [
+      "Do not push it back into the water",
+      "Do not touch or move the turtle",
+      "Do not assume a still turtle is dead"
+    ],
+    "contactName": "FWC Wildlife Alert",
+    "contactPhone": "888-404-3922"
+  },
+  {
+    "id": "leatherback-entangled",
+    "speciesID": "leatherback-sea-turtle",
+    "condition": "entangled",
+    "urgency": "urgent",
+    "dos": [
+      "Call FWC Wildlife Alert right away and follow their instructions",
+      "If you hooked it, reel in slack gently and keep its head able to reach air",
+      "Stay until help arrives"
+    ],
+    "donts": [
+      "Do not lift the turtle by the hook or line",
+      "Do not pull out the hook or line",
+      "Do not get in the water to free it",
+      "Do not put your hands near its mouth or flippers"
+    ],
+    "contactName": "FWC Wildlife Alert",
+    "contactPhone": "888-404-3922"
+  },
+  {
+    "id": "leatherback-dead",
+    "speciesID": "leatherback-sea-turtle",
+    "condition": "dead",
+    "urgency": "urgent",
+    "dos": [
+      "Call FWC Wildlife Alert, because a still turtle may be alive",
+      "Give the exact location, size and nearest access point",
+      "Say if the turtle has spray paint on it",
+      "Stay at least 50 yards back and keep pets away"
+    ],
+    "donts": [
+      "Do not touch or move the turtle",
+      "Do not put it back in the water"
+    ],
+    "contactName": "FWC Wildlife Alert",
+    "contactPhone": "888-404-3922"
+  },
+  {
+    "id": "leatherback-nesting",
+    "speciesID": "leatherback-sea-turtle",
+    "condition": "nesting",
+    "urgency": "caution",
+    "dos": [
+      "Stay at least 50 feet back and keep quiet",
+      "Keep flashlights, phone lights and camera flash off",
+      "Let hatchlings crawl to the sea on their own",
+      "Call FWC if hatchlings head away from the water or look stranded",
+      "Call FWC if anyone disturbs a turtle or nest"
+    ],
+    "donts": [
+      "Do not touch the turtle, eggs or hatchlings",
+      "Do not pick up hatchlings or put them in the sea",
+      "Do not dig in a nest or enter a marked nest area"
+    ],
+    "contactName": "FWC Wildlife Alert",
+    "contactPhone": "888-404-3922"
+  },
+  {
+    "id": "leatherback-unknown",
+    "speciesID": "leatherback-sea-turtle",
+    "condition": "unknown",
+    "urgency": "caution",
+    "dos": [
+      "Watch from a distance",
+      "Call FWC if it is hurt, tangled, stranded or not moving",
+      "In a boat, slow down and shift to neutral if it is close"
+    ],
+    "donts": [
+      "Do not touch, chase or feed the turtle",
+      "Do not push a beached turtle into the water",
+      "Do not shine lights at it at night"
+    ],
     "contactName": "FWC Wildlife Alert",
     "contactPhone": "888-404-3922"
   },
@@ -34,8 +343,72 @@
     "speciesID": "west-indian-manatee",
     "condition": "injured",
     "urgency": "urgent",
-    "dos": ["Note the location", "Watch for boat traffic in the area"],
-    "donts": ["Do not give it food or water", "Do not touch or chase it"],
+    "dos": [
+      "Call FWC Wildlife Alert right away",
+      "Say if it is alive, its size, and the nearest boat ramp",
+      "Keep it in sight from a distance and note which way it goes",
+      "Take photos or video without disturbing it"
+    ],
+    "donts": [
+      "Do not touch, hold or chase it",
+      "Do not feed it or give it water",
+      "Do not try to rescue it yourself"
+    ],
+    "contactName": "FWC Wildlife Alert",
+    "contactPhone": "888-404-3922"
+  },
+  {
+    "id": "manatee-stranded",
+    "speciesID": "west-indian-manatee",
+    "condition": "stranded",
+    "urgency": "urgent",
+    "dos": [
+      "Call FWC Wildlife Alert right away",
+      "Stay at least 50 yards back and keep pets away",
+      "Say if it is alive, its size, and the nearest boat ramp",
+      "Keep watching from a distance and follow the biologist's advice"
+    ],
+    "donts": [
+      "Do not push it back into the water",
+      "Do not try to move or touch it",
+      "Do not feed it or give it water"
+    ],
+    "contactName": "FWC Wildlife Alert",
+    "contactPhone": "888-404-3922"
+  },
+  {
+    "id": "manatee-entangled",
+    "speciesID": "west-indian-manatee",
+    "condition": "entangled",
+    "urgency": "urgent",
+    "dos": [
+      "Call FWC Wildlife Alert right away",
+      "Say if it is alive, its size, and the nearest boat ramp",
+      "Keep it in sight from a distance and note which way it goes",
+      "Look for an antenna, as a research tag can look like tangled gear"
+    ],
+    "donts": [
+      "Do not pull or cut the line or gear",
+      "Do not get in the water with it",
+      "Do not touch or remove a research tag"
+    ],
+    "contactName": "FWC Wildlife Alert",
+    "contactPhone": "888-404-3922"
+  },
+  {
+    "id": "manatee-dead",
+    "speciesID": "west-indian-manatee",
+    "condition": "dead",
+    "urgency": "urgent",
+    "dos": [
+      "Call FWC Wildlife Alert right away",
+      "Give the exact location, size and nearest boat ramp",
+      "Stay at least 50 yards back and keep pets away"
+    ],
+    "donts": [
+      "Do not touch or move the body",
+      "Do not push it into the water"
+    ],
     "contactName": "FWC Wildlife Alert",
     "contactPhone": "888-404-3922"
   },
@@ -44,39 +417,479 @@
     "speciesID": "west-indian-manatee",
     "condition": "unknown",
     "urgency": "caution",
-    "dos": ["Observe from a distance", "Log the sighting"],
-    "donts": ["Do not feed", "Do not give water"],
+    "dos": [
+      "Watch quietly from a distance",
+      "In a boat, go slow and obey manatee zone signs",
+      "Call FWC if it is hurt, tangled, stranded or a calf alone"
+    ],
+    "donts": [
+      "Do not touch, chase or ride it",
+      "Do not feed it or give it water",
+      "Do not push a stranded manatee into the water",
+      "Do not separate a mother and calf"
+    ],
     "contactName": "FWC Wildlife Alert",
     "contactPhone": "888-404-3922"
+  },
+  {
+    "id": "dolphin-injured",
+    "speciesID": "bottlenose-dolphin",
+    "condition": "injured",
+    "urgency": "urgent",
+    "dos": [
+      "Call the stranding hotline right away",
+      "Stay at least 50 yards back and keep pets away",
+      "Give the exact location, size and what you see",
+      "Take photos from a safe distance"
+    ],
+    "donts": [
+      "Do not touch, feed or move it",
+      "Do not get in the water to help it",
+      "Do not try to rescue it yourself"
+    ],
+    "contactName": "NOAA Southeast Marine Mammal Stranding Hotline",
+    "contactPhone": "877-942-5343"
+  },
+  {
+    "id": "dolphin-stranded",
+    "speciesID": "bottlenose-dolphin",
+    "condition": "stranded",
+    "urgency": "urgent",
+    "dos": [
+      "Call the stranding hotline right away",
+      "Stay at least 50 yards back and keep pets away",
+      "Give the exact location and say if it is alive",
+      "Stay nearby until help arrives"
+    ],
+    "donts": [
+      "Do not push it back into the water",
+      "Do not touch, move or feed it",
+      "Do not try to rescue it yourself"
+    ],
+    "contactName": "NOAA Southeast Marine Mammal Stranding Hotline",
+    "contactPhone": "877-942-5343"
+  },
+  {
+    "id": "dolphin-entangled",
+    "speciesID": "bottlenose-dolphin",
+    "condition": "entangled",
+    "urgency": "urgent",
+    "dos": [
+      "Call the stranding hotline right away",
+      "Stay in your boat or on shore",
+      "Note the location and which way it is going",
+      "Take photos from a safe distance"
+    ],
+    "donts": [
+      "Do not try to free it or cut the line",
+      "Do not get in the water with it",
+      "Do not chase it"
+    ],
+    "contactName": "NOAA Southeast Marine Mammal Stranding Hotline",
+    "contactPhone": "877-942-5343"
+  },
+  {
+    "id": "dolphin-dead",
+    "speciesID": "bottlenose-dolphin",
+    "condition": "dead",
+    "urgency": "urgent",
+    "dos": [
+      "Call the stranding hotline right away",
+      "Stay at least 50 yards back and keep pets away",
+      "Give the exact location and wait for advice"
+    ],
+    "donts": [
+      "Do not touch or move the body",
+      "Do not take any part of it",
+      "Do not push it into the water"
+    ],
+    "contactName": "NOAA Southeast Marine Mammal Stranding Hotline",
+    "contactPhone": "877-942-5343"
+  },
+  {
+    "id": "dolphin-unknown",
+    "speciesID": "bottlenose-dolphin",
+    "condition": "unknown",
+    "urgency": "caution",
+    "dos": [
+      "Stay at least 50 yards away",
+      "Reel in your fishing line if dolphins are near",
+      "Call the hotline if it is hurt, tangled, beached or dead"
+    ],
+    "donts": [
+      "Do not feed it, as this is illegal",
+      "Do not touch, chase or swim after it",
+      "Do not push a beached dolphin into the water"
+    ],
+    "contactName": "NOAA Southeast Marine Mammal Stranding Hotline",
+    "contactPhone": "877-942-5343"
+  },
+  {
+    "id": "pelican-injured",
+    "speciesID": "brown-pelican",
+    "condition": "injured",
+    "urgency": "urgent",
+    "dos": [
+      "Call a seabird rescue and follow their advice",
+      "Note the exact location",
+      "Keep people, pets and noise away",
+      "If the rescue asks you to bring it in, cover its eyes with a towel and use a box with air holes"
+    ],
+    "donts": [
+      "Do not give it food or water",
+      "Do not pick it up before getting advice",
+      "Do not keep it or try to treat it yourself"
+    ],
+    "contactName": "Pelican Harbor Seabird Station, 9am-5pm",
+    "contactPhone": "305-751-9840"
+  },
+  {
+    "id": "pelican-entangled",
+    "speciesID": "brown-pelican",
+    "condition": "entangled",
+    "urgency": "urgent",
+    "dos": [
+      "Reel it in slowly and lift it with a net",
+      "Cover its head with a towel and hold its beak slightly open so it can breathe",
+      "If you can do it safely, cut off the barb, back the hook out and remove all line",
+      "Call a seabird rescue if it swallowed the hook, is badly hurt or you are unsure",
+      "Release it facing the water only if it is lively and free of line"
+    ],
+    "donts": [
+      "Do not cut the line and let it fly away",
+      "Do not jerk the line",
+      "Do not hold its beak fully shut"
+    ],
+    "contactName": "Pelican Harbor Seabird Station, 9am-5pm",
+    "contactPhone": "305-751-9840"
+  },
+  {
+    "id": "pelican-dead",
+    "speciesID": "brown-pelican",
+    "condition": "dead",
+    "urgency": "caution",
+    "dos": [
+      "Keep your distance",
+      "Note the location and how many birds there are",
+      "Report it with FWC's Avian Mortality Reporting App"
+    ],
+    "donts": [
+      "Do not handle a dead bird unless you have to",
+      "Do not let pets near it"
+    ],
+    "contactName": "FWC Wildlife Mortality Line",
+    "contactPhone": "866-293-9282"
+  },
+  {
+    "id": "pelican-unknown",
+    "speciesID": "brown-pelican",
+    "condition": "unknown",
+    "urgency": "caution",
+    "dos": [
+      "Watch from a distance and walk around resting birds",
+      "Call a seabird rescue if it is hurt, weak or tangled"
+    ],
+    "donts": [
+      "Do not feed it, as this is illegal",
+      "Do not make it fly or go near nests",
+      "Do not pick it up"
+    ],
+    "contactName": "Pelican Harbor Seabird Station, 9am-5pm",
+    "contactPhone": "305-751-9840"
   },
   {
     "id": "staghorn-bleached",
     "speciesID": "staghorn-coral",
     "condition": "bleached",
     "urgency": "info",
-    "dos": ["Photograph the affected area", "Record depth and location if known"],
-    "donts": ["Do not touch or stand on the coral"],
-    "contactName": "FWC Wildlife Alert",
-    "contactPhone": "888-404-3922"
+    "dos": [
+      "Take photos without touching the coral",
+      "Record the date, place and depth",
+      "Report it to SEAFAN by phone or online"
+    ],
+    "donts": [
+      "Do not touch or stand on the coral",
+      "Do not anchor on coral"
+    ],
+    "contactName": "SEAFAN Reef Hotline (Florida DEP)",
+    "contactPhone": "866-770-7335"
+  },
+  {
+    "id": "staghorn-injured",
+    "speciesID": "staghorn-coral",
+    "condition": "injured",
+    "urgency": "caution",
+    "dos": [
+      "Take photos without touching the coral",
+      "Record what you saw, when and where",
+      "Report broken coral, anchor damage or a boat on the reef to SEAFAN",
+      "If your boat hit the reef, tell the Coast Guard, then Florida DEP, within 24 hours"
+    ],
+    "donts": [
+      "Do not touch or stand on the coral",
+      "Do not take broken pieces",
+      "Do not anchor on coral"
+    ],
+    "contactName": "SEAFAN Reef Hotline (Florida DEP)",
+    "contactPhone": "866-770-7335"
   },
   {
     "id": "staghorn-unknown",
     "speciesID": "staghorn-coral",
     "condition": "unknown",
     "urgency": "info",
-    "dos": ["Photograph the colony", "Log the sighting"],
-    "donts": ["Do not touch or collect the coral"],
-    "contactName": "FWC Wildlife Alert",
-    "contactPhone": "888-404-3922"
+    "dos": [
+      "Float or swim clear of the reef",
+      "Keep fins and gear off the coral",
+      "Report damage, disease or bleaching to SEAFAN",
+      "In a boat, anchor in sand away from coral"
+    ],
+    "donts": [
+      "Do not touch or stand on the coral",
+      "Do not collect coral, alive or dead"
+    ],
+    "contactName": "SEAFAN Reef Hotline (Florida DEP)",
+    "contactPhone": "866-770-7335"
+  },
+  {
+    "id": "elkhorn-bleached",
+    "speciesID": "elkhorn-coral",
+    "condition": "bleached",
+    "urgency": "info",
+    "dos": [
+      "Take photos without touching the coral",
+      "Record the date, place and depth",
+      "Report it to SEAFAN by phone or online"
+    ],
+    "donts": [
+      "Do not touch or stand on the coral",
+      "Do not anchor on coral"
+    ],
+    "contactName": "SEAFAN Reef Hotline (Florida DEP)",
+    "contactPhone": "866-770-7335"
+  },
+  {
+    "id": "elkhorn-injured",
+    "speciesID": "elkhorn-coral",
+    "condition": "injured",
+    "urgency": "caution",
+    "dos": [
+      "Take photos without touching the coral",
+      "Record what you saw, when and where",
+      "Report broken coral, anchor damage or a boat on the reef to SEAFAN",
+      "If your boat hit the reef, tell the Coast Guard, then Florida DEP, within 24 hours"
+    ],
+    "donts": [
+      "Do not touch or stand on the coral",
+      "Do not take broken pieces",
+      "Do not anchor on coral"
+    ],
+    "contactName": "SEAFAN Reef Hotline (Florida DEP)",
+    "contactPhone": "866-770-7335"
+  },
+  {
+    "id": "elkhorn-unknown",
+    "speciesID": "elkhorn-coral",
+    "condition": "unknown",
+    "urgency": "info",
+    "dos": [
+      "Float or swim clear of the reef",
+      "Keep fins and gear off the coral",
+      "Report damage, disease or bleaching to SEAFAN",
+      "In a boat, anchor in sand away from coral"
+    ],
+    "donts": [
+      "Do not touch or stand on the coral",
+      "Do not collect coral, alive or dead"
+    ],
+    "contactName": "SEAFAN Reef Hotline (Florida DEP)",
+    "contactPhone": "866-770-7335"
   },
   {
     "id": "lionfish-unknown",
     "speciesID": "red-lionfish",
     "condition": "unknown",
     "urgency": "info",
-    "dos": ["Log the sighting with location", "Report to support removal efforts"],
-    "donts": ["Do not handle with bare hands (venomous spines)"],
-    "contactName": "FWC Wildlife Alert",
-    "contactPhone": "888-404-3922"
+    "dos": [
+      "Report it on REEF's online form with place, date and depth",
+      "Wear puncture-resistant gloves if you must handle one",
+      "If stung, soak the wound in hot, not scalding, water for 30 to 90 minutes",
+      "Get medical help for a sting, or call Poison Help at 800-222-1222"
+    ],
+    "donts": [
+      "Do not touch the spines, even on a dead fish",
+      "Do not feed it to other animals",
+      "Do not remove it in sanctuary no-take zones",
+      "Do not release a pet lionfish"
+    ],
+    "contactName": "REEF (Reef Environmental Education Foundation)",
+    "contactPhone": "305-852-0030"
+  },
+  {
+    "id": "man-o-war-unknown",
+    "speciesID": "portuguese-man-o-war",
+    "condition": "unknown",
+    "urgency": "caution",
+    "dos": [
+      "Keep well away, in the water and on the sand",
+      "If stung, leave the water and lift tentacles off with tweezers",
+      "Rinse with seawater, then soak in hot, not scalding, water",
+      "Call Poison Help for advice on a sting",
+      "Call 911 for trouble breathing, chest pain or collapse"
+    ],
+    "donts": [
+      "Do not touch it, even if it looks dead",
+      "Do not touch loose tentacles",
+      "Do not rub or scrape the sting",
+      "Do not rinse the sting with fresh water first"
+    ],
+    "contactName": "Poison Help (24 hours)",
+    "contactPhone": "800-222-1222"
+  },
+  {
+    "id": "stingray-entangled",
+    "speciesID": "southern-stingray",
+    "condition": "entangled",
+    "urgency": "caution",
+    "dos": [
+      "Keep the ray in the water",
+      "Use pliers or a dehooking tool to free the hook",
+      "If the hook will not come out quickly, cut the line close to it",
+      "If stung, get medical help and call Poison Help"
+    ],
+    "donts": [
+      "Do not cut off the tail or spine",
+      "Do not lift a large ray into a boat",
+      "Do not drag it over sand or pavement",
+      "Do not handle it more than you must"
+    ],
+    "contactName": "Poison Help (24 hours)",
+    "contactPhone": "800-222-1222"
+  },
+  {
+    "id": "stingray-dead",
+    "speciesID": "southern-stingray",
+    "condition": "dead",
+    "urgency": "info",
+    "dos": [
+      "Note the location and how many dead fish you see",
+      "Report fish kills to the FWC Fish Kill Hotline"
+    ],
+    "donts": [
+      "Do not handle it, as the tail spine can injure you",
+      "Do not swim where there are dead fish",
+      "Do not collect or eat it"
+    ],
+    "contactName": "FWC Fish Kill Hotline",
+    "contactPhone": "800-636-0511"
+  },
+  {
+    "id": "stingray-unknown",
+    "speciesID": "southern-stingray",
+    "condition": "unknown",
+    "urgency": "caution",
+    "dos": [
+      "Shuffle your feet when wading",
+      "Use a pole or stick to feel ahead of your feet",
+      "If stung, leave the water and press on the wound to stop bleeding",
+      "Soak the wound in hot, not scalding, water for 30 to 90 minutes",
+      "Get medical help for any sting, and call 911 if it is serious"
+    ],
+    "donts": [
+      "Do not touch or provoke it",
+      "Do not dive or swim close to the sea floor where rays rest"
+    ],
+    "contactName": "Poison Help (24 hours)",
+    "contactPhone": "800-222-1222"
+  },
+  {
+    "id": "sawfish-injured",
+    "speciesID": "smalltooth-sawfish",
+    "condition": "injured",
+    "urgency": "urgent",
+    "dos": [
+      "Call the Sawfish Hotline right away",
+      "Give the location, time, water depth and estimated length",
+      "Say if it is spinning or acting strangely",
+      "Take a photo from a safe distance"
+    ],
+    "donts": [
+      "Do not approach or touch it",
+      "Do not try to rescue it yourself"
+    ],
+    "contactName": "FWC Sawfish Hotline",
+    "contactPhone": "844-472-9347"
+  },
+  {
+    "id": "sawfish-stranded",
+    "speciesID": "smalltooth-sawfish",
+    "condition": "stranded",
+    "urgency": "urgent",
+    "dos": [
+      "Call the Sawfish Hotline right away",
+      "Give the location, time, water depth and estimated length",
+      "Keep well clear of the saw",
+      "Take a photo from a safe distance"
+    ],
+    "donts": [
+      "Do not approach or touch it",
+      "Do not try to move it yourself"
+    ],
+    "contactName": "FWC Sawfish Hotline",
+    "contactPhone": "844-472-9347"
+  },
+  {
+    "id": "sawfish-entangled",
+    "speciesID": "smalltooth-sawfish",
+    "condition": "entangled",
+    "urgency": "urgent",
+    "dos": [
+      "If you found it tangled, stay back and call the Sawfish Hotline",
+      "If you hooked it, keep it in the water and cut the line close to the hook",
+      "Keep well clear of the saw",
+      "Give the location, time, water depth and estimated length"
+    ],
+    "donts": [
+      "Do not lift it out of the water or drag it ashore",
+      "Do not use ropes or gaffs on it",
+      "Do not cut or remove the saw"
+    ],
+    "contactName": "FWC Sawfish Hotline",
+    "contactPhone": "844-472-9347"
+  },
+  {
+    "id": "sawfish-dead",
+    "speciesID": "smalltooth-sawfish",
+    "condition": "dead",
+    "urgency": "urgent",
+    "dos": [
+      "Call the Sawfish Hotline right away",
+      "Give the location, time, water depth and estimated length",
+      "Take a photo if it is safe"
+    ],
+    "donts": [
+      "Do not cut off or keep the saw",
+      "Do not handle or move it"
+    ],
+    "contactName": "FWC Sawfish Hotline",
+    "contactPhone": "844-472-9347"
+  },
+  {
+    "id": "sawfish-unknown",
+    "speciesID": "smalltooth-sawfish",
+    "condition": "unknown",
+    "urgency": "caution",
+    "dos": [
+      "Watch from a distance",
+      "Take a quick photo and estimate its length",
+      "Report every sighting to the Sawfish Hotline",
+      "Call right away if it is hurt, tangled, stranded or spinning"
+    ],
+    "donts": [
+      "Do not approach, chase or touch it",
+      "Do not try to catch it"
+    ],
+    "contactName": "FWC Sawfish Hotline",
+    "contactPhone": "844-472-9347"
   }
 ]

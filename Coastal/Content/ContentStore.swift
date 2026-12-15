@@ -56,7 +56,9 @@ final class ContentStore {
 
     private func loadCache() -> CachedDTO? {
         guard let data = try? Data(contentsOf: cacheURL) else { return nil }
-        return try? JSONDecoder().decode(CachedDTO.self, from: data)
+        // Version 0 is the bundled content; a saved copy would hide updates shipped with the app.
+        guard let dto = try? JSONDecoder().decode(CachedDTO.self, from: data), dto.version > 0 else { return nil }
+        return dto
     }
 
     private func saveCache(_ dto: CachedDTO) {
